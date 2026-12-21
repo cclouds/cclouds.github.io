@@ -1,17 +1,11 @@
-
- <!DOCTYPE HTML>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  
-    <title>Vim编辑器 | cclouds</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1,user-scalable=no">
-    
-    <meta name="author" content="cclouds">
-    
-
-    
-    <meta name="description" content="vim模式介绍Vim具有6种基本模式和5种派生模式，我们这里只简单介绍下6种基本模式：  普通模式(Normal mode)   在普通模式中，用的编辑器命令，比如移动光标，删除文本等等。这也是Vim启动后的默认模式。这正好和许多新用户期待的操作方式相反（大多数编辑器默认模式为插入模式）。 Vim强大的编辑能来自于其普通模式命令。普通模式命令往往需要一个操作符结尾。例如普通模式命令dd删除当前行，">
+<meta charset="utf-8">
+<title>Vim编辑器 | cclouds</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="cclouds">
+<meta name="description" content="vim模式介绍Vim具有6种基本模式和5种派生模式，我们这里只简单介绍下6种基本模式：  普通模式(Normal mode)   在普通模式中，用的编辑器命令，比如移动光标，删除文本等等。这也是Vim启动后的默认模式。这正好和许多新用户期待的操作方式相反（大多数编辑器默认模式为插入模式）。 Vim强大的编辑能来自于其普通模式命令。普通模式命令往往需要一个操作符结尾。例如普通模式命令dd删除当前行，">
 <meta name="keywords" content="Linux命令">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Vim编辑器">
@@ -23,88 +17,29 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Vim编辑器">
 <meta name="twitter:description" content="vim模式介绍Vim具有6种基本模式和5种派生模式，我们这里只简单介绍下6种基本模式：  普通模式(Normal mode)   在普通模式中，用的编辑器命令，比如移动光标，删除文本等等。这也是Vim启动后的默认模式。这正好和许多新用户期待的操作方式相反（大多数编辑器默认模式为插入模式）。 Vim强大的编辑能来自于其普通模式命令。普通模式命令往往需要一个操作符结尾。例如普通模式命令dd删除当前行，">
-
-    
-    <link rel="alternative" href="/atom.xml" title="cclouds" type="application/atom+xml">
-    
-    
-    <link rel="icon" href="/img/ico.ico">
-    
-    
-    <link rel="apple-touch-icon" href="/img/jacman.jpg">
-    <link rel="apple-touch-icon-precomposed" href="/img/jacman.jpg">
-    
-    <link rel="stylesheet" href="/css/style.css">
+<link rel="icon" href="/img/mountain.svg">
+<link rel="alternate" type="application/atom+xml" href="/atom.xml">
+<link rel="stylesheet" href="/css/home.css">
+<link rel="stylesheet" href="/css/article.css">
+<script defer src="/js/article.js"></script>
 </head>
-
-  <body>
-    <header>
-      
-<div>
-		
-			<div id="imglogo">
-				<a href="/"><img src="/img/cclouds.JPG" alt="cclouds" title="cclouds"/></a>
-			</div>
-			
-			<div id="textlogo">
-				<h1 class="site-name"><a href="/" title="cclouds">cclouds</a></h1>
-				<h2 class="blog-motto"></h2>
-			</div>
-			<div class="navbar"><a class="navbutton navmobile" href="#" title="菜单">
-			</a></div>
-			<nav class="animated">
-				<ul>
-					<ul>
-					 
-						<li><a href="/">Home</a></li>
-					
-						<li><a href="/archives">archives</a></li>
-					
-						<li><a href="/tags">tags</a></li>
-					
-						<li><a href="/about">about</a></li>
-					
-					<li>
- 					
-					<form class="search" action="//google.com/search" method="get" accept-charset="utf-8">
-						<label>Search</label>
-						<input type="search" id="search" name="q" autocomplete="off" maxlength="20" placeholder="搜索" />
-						<input type="hidden" name="q" value="site:cclouds.github.io">
-					</form>
-					
-					</li>
-				</ul>
-			</nav>			
+<body>
+<header id="home">
+<nav class="wrap" aria-label="主导航">
+<a class="brand" href="/"><img src="/img/mountain.svg" width="44" height="34" alt="">cclouds</a>
+<a href="/#home">首页</a><a href="/#notes">技术笔记</a><a href="/#about">关于我</a>
+<a class="github" href="https://github.com/cclouds" aria-label="GitHub 个人主页"><svg width="21" height="21" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.39v-1.49c-2.23.48-2.7-1.07-2.7-1.07-.37-.92-.9-1.17-.9-1.17-.72-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.96 0-.87.31-1.59.83-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.22 2.2.82a7.7 7.7 0 0 1 4 0c1.52-1.04 2.19-.82 2.19-.82.44 1.1.16 1.92.08 2.12.52.56.83 1.28.83 2.15 0 3.08-1.88 3.75-3.66 3.95.29.25.54.74.54 1.49v2.32c0 .22.15.47.55.39A8 8 0 0 0 8 0Z"/></svg><span>GitHub ↗</span></a>
+</nav>
+<div class="wrap mast">
+<div class="hello"><a href="/#notes">技术笔记</a> / <time datetime="2017-05-18">2017.05.18</time></div>
+<h1>Vim编辑器</h1>
+<div class="byline"><a href="/#about">cclouds</a> <a href="/tags/Linux命令/">Linux命令</a></div>
 </div>
-    </header>
-    <div id="container">
-      <div id="main" class="post" itemscope itemprop="blogPost">
-  
-	<article itemprop="articleBody"> 
-		<header class="article-info clearfix">
-  <h1 itemprop="name">
-    
-      <a href="/2017/05/18/Vim编辑器/" title="Vim编辑器" itemprop="url">Vim编辑器</a>
-  </h1>
-  <p class="article-author">By
-       
-		<a href="/about" title="cclouds" target="_blank" itemprop="author">cclouds</a>
-		
-  <p class="article-time">
-    <time datetime="2017-05-18T05:50:07.000Z" itemprop="datePublished"> 发表于 2017-05-18</time>
-    
-  </p>
 </header>
-	<div class="article-content">
-		
-		<div id="toc" class="toc-article">
-			<strong class="toc-title">文章目录</strong>
-		
-			<ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#vim模式介绍"><span class="toc-number">1.</span> <span class="toc-text">vim模式介绍</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#三种常用模式的切换"><span class="toc-number">1.1.</span> <span class="toc-text">三种常用模式的切换</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#进入Vim"><span class="toc-number">1.2.</span> <span class="toc-text">进入Vim</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#游标移动"><span class="toc-number">1.3.</span> <span class="toc-text">游标移动</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#进入插入模式"><span class="toc-number">1.4.</span> <span class="toc-text">进入插入模式</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#保存文档"><span class="toc-number">1.5.</span> <span class="toc-text">保存文档</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#退出vim"><span class="toc-number">1.6.</span> <span class="toc-text">退出vim</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#命令行模式下退出vim"><span class="toc-number">1.6.1.</span> <span class="toc-text">命令行模式下退出vim</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#普通模式下退出vim"><span class="toc-number">1.6.2.</span> <span class="toc-text">普通模式下退出vim</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#删除文本"><span class="toc-number">1.7.</span> <span class="toc-text">删除文本</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#普通模式下删除vim文本信息"><span class="toc-number">1.7.1.</span> <span class="toc-text">普通模式下删除vim文本信息</span></a></li></ol></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Vim文档编辑"><span class="toc-number">2.</span> <span class="toc-text">Vim文档编辑</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#vim重复命令"><span class="toc-number">2.1.</span> <span class="toc-text">vim重复命令</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#重复执行上次命令"><span class="toc-number">2.1.1.</span> <span class="toc-text">重复执行上次命令</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#执行指定次数相同的命令"><span class="toc-number">2.1.2.</span> <span class="toc-text">执行指定次数相同的命令</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#游标的快速跳转"><span class="toc-number">2.2.</span> <span class="toc-text">游标的快速跳转</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#行间跳转"><span class="toc-number">2.2.1.</span> <span class="toc-text">行间跳转</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#行内跳转"><span class="toc-number">2.2.2.</span> <span class="toc-text">行内跳转</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#复制粘贴和剪切"><span class="toc-number">2.3.</span> <span class="toc-text">复制粘贴和剪切</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#复制及粘贴文本"><span class="toc-number">2.3.1.</span> <span class="toc-text">复制及粘贴文本</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#剪切及粘贴"><span class="toc-number">2.3.2.</span> <span class="toc-text">剪切及粘贴</span></a></li></ol></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#查找替换"><span class="toc-number">3.</span> <span class="toc-text">查找替换</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#字符的替换及撤销-Undo操作"><span class="toc-number">3.1.</span> <span class="toc-text">字符的替换及撤销(Undo操作)</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#替换和撤销-Undo-命令"><span class="toc-number">3.1.1.</span> <span class="toc-text">替换和撤销(Undo)命令</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#快速缩进"><span class="toc-number">3.2.</span> <span class="toc-text">快速缩进</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#使用命令进行快速调整缩进操作"><span class="toc-number">3.2.1.</span> <span class="toc-text">使用命令进行快速调整缩进操作</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#shiftwidth命令"><span class="toc-number">3.2.2.</span> <span class="toc-text">shiftwidth命令</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#调整文本位置"><span class="toc-number">3.2.3.</span> <span class="toc-text">调整文本位置</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#查找"><span class="toc-number">3.3.</span> <span class="toc-text">查找</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#快速查找"><span class="toc-number">3.3.1.</span> <span class="toc-text">快速查找</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#高级查找"><span class="toc-number">3.3.2.</span> <span class="toc-text">高级查找</span></a></li></ol></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#高级功能入门"><span class="toc-number">4.</span> <span class="toc-text">高级功能入门</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#多文件编辑"><span class="toc-number">4.1.</span> <span class="toc-text">多文件编辑</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#使用vim编辑多个文件"><span class="toc-number">4.1.1.</span> <span class="toc-text">使用vim编辑多个文件</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#进入vim后打开新文件"><span class="toc-number">4.1.2.</span> <span class="toc-text">进入vim后打开新文件</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#恢复文件"><span class="toc-number">4.2.</span> <span class="toc-text">恢复文件</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#可视模式"><span class="toc-number">4.3.</span> <span class="toc-text">可视模式</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#可视模式命令简介"><span class="toc-number">4.3.1.</span> <span class="toc-text">可视模式命令简介</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#视窗操作"><span class="toc-number">4.4.</span> <span class="toc-text">视窗操作</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#视窗操作简介"><span class="toc-number">4.4.1.</span> <span class="toc-text">视窗操作简介</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#文档加密"><span class="toc-number">4.5.</span> <span class="toc-text">文档加密</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#创建加密文档"><span class="toc-number">4.5.1.</span> <span class="toc-text">创建加密文档</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#在vim执行外部命令"><span class="toc-number">4.6.</span> <span class="toc-text">在vim执行外部命令</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#帮助系统"><span class="toc-number">4.7.</span> <span class="toc-text">帮助系统</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#功能设定"><span class="toc-number">4.8.</span> <span class="toc-text">功能设定</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#vim的功能设定"><span class="toc-number">4.8.1.</span> <span class="toc-text">vim的功能设定</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#获取目前的设定"><span class="toc-number">4.8.2.</span> <span class="toc-text">获取目前的设定</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#set功能的说明"><span class="toc-number">4.8.3.</span> <span class="toc-text">set功能的说明</span></a></li></ol></li></ol></li></ol>
-		
-		</div>
-		
-		<h2 id="vim模式介绍"><a href="#vim模式介绍" class="headerlink" title="vim模式介绍"></a>vim模式介绍</h2><p>Vim具有6种基本模式和5种派生模式，我们这里只简单介绍下6种基本模式：</p>
+<main class="wrap">
+<article>
+<div class="article-content">
+<h2 id="vim模式介绍"><a href="#vim模式介绍" class="headerlink" title="vim模式介绍"></a>vim模式介绍</h2><p>Vim具有6种基本模式和5种派生模式，我们这里只简单介绍下6种基本模式：</p>
 <ul>
 <li>普通模式(Normal mode)</li>
 </ul>
@@ -582,419 +517,15 @@
 <li>命令行模式下输入<code>:set backup(bk)</code> 设置自动备份，默认未打开</li>
 <li>命令行模式下输入<code>: set cindent(cin)</code> 设置C语言风格缩进</li>
 </ul>
-  
-	</div>
-		<footer class="article-footer clearfix">
-<div class="article-catetags">
-
-
-  <div class="article-tags">
-  
-  <span></span> <a href="/tags/Linux命令/">Linux命令</a>
-  </div>
-
 </div>
-
-
-
-	<div class="article-share" id="share">
-	
-	  <div data-url="https://cclouds.github.io/2017/05/18/Vim编辑器/" data-title="Vim编辑器 | cclouds" data-tsina="null" class="share clearfix">
-	  </div>
-	
-	</div>
-
-
-</footer>
-
-   	       
-	</article>
-	
-<nav class="article-nav clearfix">
- 
- <div class="prev" >
- <a href="/2017/05/19/设计模式简介/" title="设计模式简介">
-  <strong>上一篇：</strong><br/>
-  <span>
-  设计模式简介</span>
-</a>
+<div class="actions">
+<button id="share">复制文章链接</button>
+<button id="comments">加载评论</button>
 </div>
-
-
-<div class="next">
-<a href="/2017/05/17/Linux基本命令/"  title="Linux基本命令">
- <strong>下一篇：</strong><br/> 
- <span>Linux基本命令
-</span>
-</a>
-</div>
-
-</nav>
-
-	
-
-<section id="comments" class="comment">
-  <div id="disqus_thread">
-    <noscript>Please enable JavaScript to view the <a href="//disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
-  </div>
-</section>
-
-
-</div>  
-      <div class="openaside"><a class="navbutton" href="#" title="显示侧边栏"></a></div>
-
-  <div id="toc" class="toc-aside">
-  <strong class="toc-title">文章目录</strong>
- 
- <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#vim模式介绍"><span class="toc-number">1.</span> <span class="toc-text">vim模式介绍</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#三种常用模式的切换"><span class="toc-number">1.1.</span> <span class="toc-text">三种常用模式的切换</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#进入Vim"><span class="toc-number">1.2.</span> <span class="toc-text">进入Vim</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#游标移动"><span class="toc-number">1.3.</span> <span class="toc-text">游标移动</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#进入插入模式"><span class="toc-number">1.4.</span> <span class="toc-text">进入插入模式</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#保存文档"><span class="toc-number">1.5.</span> <span class="toc-text">保存文档</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#退出vim"><span class="toc-number">1.6.</span> <span class="toc-text">退出vim</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#命令行模式下退出vim"><span class="toc-number">1.6.1.</span> <span class="toc-text">命令行模式下退出vim</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#普通模式下退出vim"><span class="toc-number">1.6.2.</span> <span class="toc-text">普通模式下退出vim</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#删除文本"><span class="toc-number">1.7.</span> <span class="toc-text">删除文本</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#普通模式下删除vim文本信息"><span class="toc-number">1.7.1.</span> <span class="toc-text">普通模式下删除vim文本信息</span></a></li></ol></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Vim文档编辑"><span class="toc-number">2.</span> <span class="toc-text">Vim文档编辑</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#vim重复命令"><span class="toc-number">2.1.</span> <span class="toc-text">vim重复命令</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#重复执行上次命令"><span class="toc-number">2.1.1.</span> <span class="toc-text">重复执行上次命令</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#执行指定次数相同的命令"><span class="toc-number">2.1.2.</span> <span class="toc-text">执行指定次数相同的命令</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#游标的快速跳转"><span class="toc-number">2.2.</span> <span class="toc-text">游标的快速跳转</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#行间跳转"><span class="toc-number">2.2.1.</span> <span class="toc-text">行间跳转</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#行内跳转"><span class="toc-number">2.2.2.</span> <span class="toc-text">行内跳转</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#复制粘贴和剪切"><span class="toc-number">2.3.</span> <span class="toc-text">复制粘贴和剪切</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#复制及粘贴文本"><span class="toc-number">2.3.1.</span> <span class="toc-text">复制及粘贴文本</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#剪切及粘贴"><span class="toc-number">2.3.2.</span> <span class="toc-text">剪切及粘贴</span></a></li></ol></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#查找替换"><span class="toc-number">3.</span> <span class="toc-text">查找替换</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#字符的替换及撤销-Undo操作"><span class="toc-number">3.1.</span> <span class="toc-text">字符的替换及撤销(Undo操作)</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#替换和撤销-Undo-命令"><span class="toc-number">3.1.1.</span> <span class="toc-text">替换和撤销(Undo)命令</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#快速缩进"><span class="toc-number">3.2.</span> <span class="toc-text">快速缩进</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#使用命令进行快速调整缩进操作"><span class="toc-number">3.2.1.</span> <span class="toc-text">使用命令进行快速调整缩进操作</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#shiftwidth命令"><span class="toc-number">3.2.2.</span> <span class="toc-text">shiftwidth命令</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#调整文本位置"><span class="toc-number">3.2.3.</span> <span class="toc-text">调整文本位置</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#查找"><span class="toc-number">3.3.</span> <span class="toc-text">查找</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#快速查找"><span class="toc-number">3.3.1.</span> <span class="toc-text">快速查找</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#高级查找"><span class="toc-number">3.3.2.</span> <span class="toc-text">高级查找</span></a></li></ol></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#高级功能入门"><span class="toc-number">4.</span> <span class="toc-text">高级功能入门</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#多文件编辑"><span class="toc-number">4.1.</span> <span class="toc-text">多文件编辑</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#使用vim编辑多个文件"><span class="toc-number">4.1.1.</span> <span class="toc-text">使用vim编辑多个文件</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#进入vim后打开新文件"><span class="toc-number">4.1.2.</span> <span class="toc-text">进入vim后打开新文件</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#恢复文件"><span class="toc-number">4.2.</span> <span class="toc-text">恢复文件</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#可视模式"><span class="toc-number">4.3.</span> <span class="toc-text">可视模式</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#可视模式命令简介"><span class="toc-number">4.3.1.</span> <span class="toc-text">可视模式命令简介</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#视窗操作"><span class="toc-number">4.4.</span> <span class="toc-text">视窗操作</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#视窗操作简介"><span class="toc-number">4.4.1.</span> <span class="toc-text">视窗操作简介</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#文档加密"><span class="toc-number">4.5.</span> <span class="toc-text">文档加密</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#创建加密文档"><span class="toc-number">4.5.1.</span> <span class="toc-text">创建加密文档</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#在vim执行外部命令"><span class="toc-number">4.6.</span> <span class="toc-text">在vim执行外部命令</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#帮助系统"><span class="toc-number">4.7.</span> <span class="toc-text">帮助系统</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#功能设定"><span class="toc-number">4.8.</span> <span class="toc-text">功能设定</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#vim的功能设定"><span class="toc-number">4.8.1.</span> <span class="toc-text">vim的功能设定</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#获取目前的设定"><span class="toc-number">4.8.2.</span> <span class="toc-text">获取目前的设定</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#set功能的说明"><span class="toc-number">4.8.3.</span> <span class="toc-text">set功能的说明</span></a></li></ol></li></ol></li></ol>
- 
-  </div>
-
-<div id="asidepart">
-<div class="closeaside"><a class="closebutton" href="#" title="隐藏侧边栏"></a></div>
-<aside class="clearfix">
-
-  
-
-
-  
-
-  
-<div class="tagslist">
-	<p class="asidetitle">标签</p>
-		<ul class="clearfix">
-		
-			
-				<li><a href="/tags/设计模式/" title="设计模式">设计模式<sup>8</sup></a></li>
-			
-		
-			
-				<li><a href="/tags/hexo系列/" title="hexo系列">hexo系列<sup>5</sup></a></li>
-			
-		
-			
-				<li><a href="/tags/Java集合/" title="Java集合">Java集合<sup>3</sup></a></li>
-			
-		
-			
-				<li><a href="/tags/面试/" title="面试">面试<sup>2</sup></a></li>
-			
-		
-			
-				<li><a href="/tags/Linux命令/" title="Linux命令">Linux命令<sup>2</sup></a></li>
-			
-		
-			
-				<li><a href="/tags/Otter/" title="Otter">Otter<sup>1</sup></a></li>
-			
-		
-			
-				<li><a href="/tags/MyCat/" title="MyCat">MyCat<sup>1</sup></a></li>
-			
-		
-			
-				<li><a href="/tags/mysql/" title="mysql">mysql<sup>1</sup></a></li>
-			
-		
-		</ul>
-</div>
-
-
-  <div class="linkslist">
-  <p class="asidetitle">友情链接</p>
-    <ul>
-        
-          <li>
-            
-            	<a href="http://www.xskh.club" target="_blank" title="向山看海 Blog">向山看海 Blog</a>
-            
-          </li>
-        
-    </ul>
-</div>
-
-  
-
-
-  <div class="rsspart">
-	<a href="/atom.xml" target="_blank" title="rss">RSS 订阅</a>
-</div>
-
-</aside>
-</div>
-    </div>
-    <footer><div id="footer" >
-	
-	<div class="line">
-		<span></span>
-		<div class="author"></div>
-	</div>
-	
-	
-	<section class="info">
-		<p> Less is more. <br/>
-			</p>
-	</section>
-	 
-	<div class="social-font" class="clearfix">
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-	</div>
-			
-		
-
-		<p class="copyright">
-		Powered by <a href="http://hexo.io" target="_blank" title="hexo">hexo</a> and Theme by <a href="https://github.com/wuchong/jacman" target="_blank" title="Jacman">Jacman</a> © 2020 
-		
-		<a href="/about" target="_blank" title="cclouds">cclouds</a>
-		
-		
-		</p>
-</div>
-</footer>
-    <script src="/js/jquery-2.0.3.min.js"></script>
-<script src="/js/jquery.imagesloaded.min.js"></script>
-<script src="/js/gallery.js"></script>
-<script src="/js/jquery.qrcode-0.12.0.min.js"></script>
-
-<script type="text/javascript">
-$(document).ready(function(){ 
-  $('.navbar').click(function(){
-    $('header nav').toggleClass('shownav');
-  });
-  var myWidth = 0;
-  function getSize(){
-    if( typeof( window.innerWidth ) == 'number' ) {
-      myWidth = window.innerWidth;
-    } else if( document.documentElement && document.documentElement.clientWidth) {
-      myWidth = document.documentElement.clientWidth;
-    };
-  };
-  var m = $('#main'),
-      a = $('#asidepart'),
-      c = $('.closeaside'),
-      o = $('.openaside');
-  c.click(function(){
-    a.addClass('fadeOut').css('display', 'none');
-    o.css('display', 'block').addClass('fadeIn');
-    m.addClass('moveMain');
-  });
-  o.click(function(){
-    o.css('display', 'none').removeClass('beforeFadeIn');
-    a.css('display', 'block').removeClass('fadeOut').addClass('fadeIn');      
-    m.removeClass('moveMain');
-  });
-  $(window).scroll(function(){
-    o.css("top",Math.max(80,260-$(this).scrollTop()));
-  });
-  
-  $(window).resize(function(){
-    getSize(); 
-    if (myWidth >= 1024) {
-      $('header nav').removeClass('shownav');
-    }else{
-      m.removeClass('moveMain');
-      a.css('display', 'block').removeClass('fadeOut');
-      o.css('display', 'none');
-      
-      $('#toc.toc-aside').css('display', 'none');
-        
-    }
-  });
-});
-</script>
-
-<script type="text/javascript">
-$(document).ready(function(){ 
-  var ai = $('.article-content>iframe'),
-      ae = $('.article-content>embed'),
-      t  = $('#toc'),
-      ta = $('#toc.toc-aside'),
-      o  = $('.openaside'),
-      c  = $('.closeaside');
-  if(ai.length>0){
-    ai.wrap('<div class="video-container" />');
-  };
-  if(ae.length>0){
-   ae.wrap('<div class="video-container" />');
-  };
-  c.click(function(){
-    ta.css('display', 'block').addClass('fadeIn');
-  });
-  o.click(function(){
-    ta.css('display', 'none');
-  });
-  $(window).scroll(function(){
-    ta.css("top",Math.max(140,320-$(this).scrollTop()));
-  });
-});
-</script>
-
-
-<script type="text/javascript">
-$(document).ready(function(){ 
-  var $this = $('.share'),
-      url = $this.attr('data-url'),
-      encodedUrl = encodeURIComponent(url),
-      title = $this.attr('data-title'),
-      tsina = $this.attr('data-tsina'),
-      description = $this.attr('description');
-  var html = [
-  '<div class="hoverqrcode clearfix"></div>',
-  '<a class="overlay" id="qrcode"></a>',
-  '<a href="https://www.facebook.com/sharer.php?u=' + encodedUrl + '" class="article-share-facebook" target="_blank" title="Facebook"></a>',
-  '<a href="https://twitter.com/intent/tweet?url=' + encodedUrl + '" class="article-share-twitter" target="_blank" title="Twitter"></a>',
-  '<a href="#qrcode" class="article-share-qrcode" title="微信"></a>',
-  '<a href="http://widget.renren.com/dialog/share?resourceUrl=' + encodedUrl + '&srcUrl=' + encodedUrl + '&title=' + title +'" class="article-share-renren" target="_blank" title="人人"></a>',
-  '<a href="http://service.weibo.com/share/share.php?title='+title+'&url='+encodedUrl +'&ralateUid='+ tsina +'&searchPic=true&style=number' +'" class="article-share-weibo" target="_blank" title="微博"></a>',
-  '<span title="Share to"></span>'
-  ].join('');
-  $this.append(html);
-
-  $('.hoverqrcode').hide();
-
-  var myWidth = 0;
-  function updatehoverqrcode(){
-    if( typeof( window.innerWidth ) == 'number' ) {
-      myWidth = window.innerWidth;
-    } else if( document.documentElement && document.documentElement.clientWidth) {
-      myWidth = document.documentElement.clientWidth;
-    };
-    var qrsize = myWidth > 1024 ? 200:100;
-    var options = {render: 'image', size: qrsize, fill: '#2ca6cb', text: url, radius: 0.5, quiet: 1};
-    var p = $('.article-share-qrcode').position();
-    $('.hoverqrcode').empty().css('width', qrsize).css('height', qrsize)
-                          .css('left', p.left-qrsize/2+20).css('top', p.top-qrsize-10)
-                          .qrcode(options);
-  };
-  $(window).resize(function(){
-    $('.hoverqrcode').hide();
-  });
-  $('.article-share-qrcode').click(function(){
-    updatehoverqrcode();
-    $('.hoverqrcode').toggle();
-  });
-  $('.article-share-qrcode').hover(function(){}, function(){
-      $('.hoverqrcode').hide();
-  });
-});   
-</script>
-
-
-
-
-
-
-
-<script type="text/javascript">
-
-var disqus_shortname = 'cclouds';
-
-(function(){
-  var dsq = document.createElement('script');
-  dsq.type = 'text/javascript';
-  dsq.async = true;
-  dsq.src = '//' + disqus_shortname + '.disqus.com/embed.js';
-  (document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(dsq);
-}());
-(function(){
-  var dsq = document.createElement('script');
-  dsq.type = 'text/javascript';
-  dsq.async = true;
-  dsq.src = '//' + disqus_shortname + '.disqus.com/count.js';
-  (document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(dsq);
-}());
-</script>
-
-
-
-
-
-
-<link rel="stylesheet" href="/fancybox/jquery.fancybox.css" media="screen" type="text/css">
-<script src="/fancybox/jquery.fancybox.pack.js"></script>
-<script type="text/javascript">
-$(document).ready(function(){ 
-  $('.article-content').each(function(i){
-    $(this).find('img').each(function(){
-      if ($(this).parent().hasClass('fancybox')) return;
-      var alt = this.alt;
-      if (alt) $(this).after('<span class="caption">' + alt + '</span>');
-      $(this).wrap('<a href="' + this.src + '" title="' + alt + '" class="fancybox"></a>');
-    });
-    $(this).find('.fancybox').each(function(){
-      $(this).attr('rel', 'article' + i);
-    });
-  });
-  if($.fancybox){
-    $('.fancybox').fancybox();
-  }
-}); 
-</script>
-
-
-
-<!-- Analytics Begin -->
-
-
-
-<script>
-var _hmt = _hmt || [];
-(function() {
-  var hm = document.createElement("script");
-  hm.src = "//hm.baidu.com/hm.js?e6d1f421bbc9962127a50488f9ed37d1";
-  var s = document.getElementsByTagName("script")[0]; 
-  s.parentNode.insertBefore(hm, s);
-})();
-</script>
-
-
-
-<script type="text/javascript">var cnzz_protocol = (("https:" == document.location.protocol) ? " https://" : " http://");document.write(unescape("%3Cspan id='cnzz_stat_icon_1261820105'%3E%3C/span%3E%3Cscript src='" + cnzz_protocol + "s95.cnzz.com/z_stat.php%3Fid%3D1261820105' type='text/javascript'%3E%3C/script%3E"));</script>
-
-<!-- Analytics End -->
-
-<!-- Totop Begin -->
-
-	<div id="totop">
-	<a title="返回顶部"><img src="/img/scrollup.png"/></a>
-	</div>
-	<script src="/js/totop.js"></script>
-
-<!-- Totop End -->
-
-<!-- MathJax Begin -->
-<!-- mathjax config similar to math.stackexchange -->
-
-
-<!-- MathJax End -->
-
-<!-- Tiny_search Begin -->
-
-<!-- Tiny_search End -->
-
-<script>
-(function(){
-    var bp = document.createElement('script');
-    var curProtocol = window.location.protocol.split(':')[0];
-    if (curProtocol === 'https') {
-        bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';        
-    }
-    else {
-        bp.src = 'http://push.zhanzhang.baidu.com/push.js';
-    }
-    var s = document.getElementsByTagName("script")[0];
-    s.parentNode.insertBefore(bp, s);
-})();
-</script>
-
-  </body>
+<div id="disqus_thread"></div>
+<div class="related"><a href="/#notes">← 技术笔记</a><a href="/2017/05/19/设计模式简介/">设计模式简介</a><a href="/2017/05/17/Linux基本命令/">Linux基本命令</a></div>
+</article>
+</main>
+<footer class="wrap">© cclouds <a href="/archives/">归档</a><a href="/tags/">标签</a><a href="/atom.xml">RSS</a><a href="#home">回到顶部 ↑</a></footer>
+</body>
 </html>
