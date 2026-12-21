@@ -1,574 +1,88 @@
-
- <!DOCTYPE HTML>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  
-    <title>cclouds</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1,user-scalable=no">
-    
-    <meta name="author" content="cclouds">
-    
-
-    
-    <meta property="og:type" content="website">
-<meta property="og:title" content="cclouds">
-<meta property="og:url" content="http://www.cclouds.me/index.html">
-<meta property="og:site_name" content="cclouds">
-<meta property="og:locale" content="zh-CN">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="cclouds">
-
-    
-    <link rel="alternative" href="/atom.xml" title="cclouds" type="application/atom+xml">
-    
-    
-    <link rel="icon" href="/img/ico.ico">
-    
-    
-    <link rel="apple-touch-icon" href="/img/jacman.jpg">
-    <link rel="apple-touch-icon-precomposed" href="/img/jacman.jpg">
-    
-    <link rel="stylesheet" href="/css/style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cclouds · 个人主页与技术笔记</title>
+<meta name="description" content="cclouds 的个人主页，记录 Java 源码、设计模式、数据库和开发工具的学习笔记。">
+<link rel="icon" href="/img/mountain.svg">
+<link rel="alternate" type="application/atom+xml" href="/atom.xml">
+<link rel="stylesheet" href="/css/home.css">
 </head>
-
-  <body>
-    <header>
-      
-<div>
-		
-			<div id="imglogo">
-				<a href="/"><img src="/img/cclouds.JPG" alt="cclouds" title="cclouds"/></a>
-			</div>
-			
-			<div id="textlogo">
-				<h1 class="site-name"><a href="/" title="cclouds">cclouds</a></h1>
-				<h2 class="blog-motto"></h2>
-			</div>
-			<div class="navbar"><a class="navbutton navmobile" href="#" title="菜单">
-			</a></div>
-			<nav class="animated">
-				<ul>
-					<ul>
-					 
-						<li><a href="/">Home</a></li>
-					
-						<li><a href="/archives">archives</a></li>
-					
-						<li><a href="/tags">tags</a></li>
-					
-						<li><a href="/about">about</a></li>
-					
-					<li>
- 					
-					<form class="search" action="//google.com/search" method="get" accept-charset="utf-8">
-						<label>Search</label>
-						<input type="search" id="search" name="q" autocomplete="off" maxlength="20" placeholder="搜索" />
-						<input type="hidden" name="q" value="site:www.cclouds.me">
-					</form>
-					
-					</li>
-				</ul>
-			</nav>			
+<body>
+<header id="home">
+<nav class="wrap" aria-label="主导航">
+<a class="brand" href="/"><img src="/img/mountain.svg" width="44" height="34" alt="">cclouds</a>
+<a href="#home">首页</a><a href="#notes">技术笔记</a><a href="#about">关于我</a>
+<a class="github" href="https://github.com/cclouds" aria-label="GitHub 个人主页"><svg width="21" height="21" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.39v-1.49c-2.23.48-2.7-1.07-2.7-1.07-.37-.92-.9-1.17-.9-1.17-.72-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.96 0-.87.31-1.59.83-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.22 2.2.82a7.7 7.7 0 0 1 4 0c1.52-1.04 2.19-.82 2.19-.82.44 1.1.16 1.92.08 2.12.52.56.83 1.28.83 2.15 0 3.08-1.88 3.75-3.66 3.95.29.25.54.74.54 1.49v2.32c0 .22.15.47.55.39A8 8 0 0 0 8 0Z"/></svg><span>GitHub ↗</span></a>
+</nav>
+<div class="intro wrap">
+<div class="hello">你好，我是</div>
+<h1>cclouds<span>.</span></h1>
+<p>记录 Java、数据库与后端开发的学习笔记。</p>
+<a class="cta" href="#notes">浏览技术笔记 <span>↓</span></a>
 </div>
-    </header>
-    <div id="container">
-      <div id="main">
-
-  
-<section class="post" itemscope itemprop="blogitem">
-  
-    <a href="/2019/04/26/HashMap扩容机制/" title="HashMap扩容机制" itemprop="url">
-  
-    <h1 itemprop="name">HashMap扩容机制</h1>
-    
-     
-           <p itemprop="description" >jdk1.7###扩容必须满足两个条件：
-1、 存放新值的时候当前已有元素的个数必须大于等于阈值
-2、 存放新值的时候当前存放数据发生hash碰撞（当前key计算的hash值换算出来的数组下标位置已经存在值)
-源码:put方法
-12345678910111213141516171</p>
-        
-    
-    <time datetime="2019-04-26T02:55:18.000Z" itemprop="datePublished">2019-04-26</time>
-  </a>
-</section>
-
-
-
-
-
-
-  
-<section class="post" itemscope itemprop="blogitem">
-  
-    <a href="/2019/04/26/HashSet和TreeSet的区别/" title="HashSet和TreeSet的区别" itemprop="url">
-  
-    <h1 itemprop="name">HashSet和TreeSet的区别</h1>
-    
-     
-           <p itemprop="description" >##HashSet
-HashSet有以下特点
-###1.不能保证元素的排列顺序，顺序有可能发生变化
-###2. 不是同步的
-###3. 集合元素可以是null,但只能放入一个null
-当向HashSet集合中存入一个元素时，HashSet会调用该对象的hashCode()方法来得</p>
-        
-    
-    <time datetime="2019-04-26T02:25:07.000Z" itemprop="datePublished">2019-04-26</time>
-  </a>
-</section>
-
-
-
-
-
-
-  
-<section class="post" itemscope itemprop="blogitem">
-  
-    <a href="/2018/05/04/mydumper与loader安装与使用/" title="mydumper与loader安装与使用" itemprop="url">
-  
-    <h1 itemprop="name">mydumper与loader安装与使用</h1>
-    
-     
-           <p itemprop="description" >1. 环境系统：Centos6.5
-JDK：OpenJDK 1.8.0
-Mydumper：mydumper-0.9.3-41.el6.x86_64.rpm
-Loader: tidb-enterprise-tools-latest-linux-amd64.tar.gz
- 
-2. 安</p>
-        
-    
-    <time datetime="2018-05-04T09:04:44.000Z" itemprop="datePublished">2018-05-04</time>
-  </a>
-</section>
-
-
-
-
-
-
-  
-<section class="post" itemscope itemprop="blogitem">
-  
-    <a href="/2018/05/03/Otter单向同步搭建/" title="Otter单向同步搭建" itemprop="url">
-  
-    <h1 itemprop="name">Otter单向同步搭建</h1>
-    
-     
-           <p itemprop="description" >1 环境虚拟机A ：192.168.1.247
-虚拟机B ：192.168.1.206
-系统：Centos6.5
-JDK：OpenJDK 1.8.0（A、B都要安装）
-DB：MySQL 5.7.20，TIDB
-ZooKeeper：3.4.11（只装A机）
-Otter Manage</p>
-        
-    
-    <time datetime="2018-05-03T07:56:28.000Z" itemprop="datePublished">2018-05-03</time>
-  </a>
-</section>
-
-
-
-
-
-
-  
-<section class="post" itemscope itemprop="blogitem">
-  
-    <a href="/2018/01/26/更换电脑怎么部署hexo/" title="更换电脑怎么部署hexo" itemprop="url">
-  
-    <h1 itemprop="name">更换电脑怎么部署hexo</h1>
-    
-     
-           <p itemprop="description" >##更换电脑怎么部署hexo
-安装前提软件Node.js:
-Git客户端:
-登录Github帐号进入Github进行登录
-输入以下指令（邮箱就是你注册Github时候的邮箱）后，回车，出现提示让你输入的时候直接回车如下图所示：
-1ssh-keygen -t rsa -C &amp;quo</p>
-        
-    
-    <time datetime="2018-01-26T05:12:36.000Z" itemprop="datePublished">2018-01-26</time>
-  </a>
-</section>
-
-
-
-
-
-
-  
-<section class="post" itemscope itemprop="blogitem">
-  
-    <a href="/2017/08/21/Java集合大纲/" title="Java集合大纲" itemprop="url">
-  
-    <h1 itemprop="name">Java集合大纲</h1>
-    
-     
-           <p itemprop="description" >Java集合Java集合主要可以划分为4个部分：List列表、Set集合、Map映射、工具类(Iterator迭代器、Enumeration枚举类、Arrays和Collections)。
-Collection接口
-是List、Set和Queue接口的父接口
-定义了可用于操作Li</p>
-        
-    
-    <time datetime="2017-08-21T03:45:41.000Z" itemprop="datePublished">2017-08-21</time>
-  </a>
-</section>
-
-
-
-
-
-
-  
-<section class="post" itemscope itemprop="blogitem">
-  
-    <a href="/2017/06/20/适配器模式/" title="适配器模式" itemprop="url">
-  
-    <h1 itemprop="name">适配器模式</h1>
-    
-     
-           <p itemprop="description" >适配器模式把一个类的接口变换成客户端所期待的另一种接口，从而使原本因接口不匹配而无法在一起工作的两个类能够在一起工作。
-适配器模式的结构适配器模式有类的适配器模式和对象的适配器模式两种不同的形式。
-类适配器模式类的适配器模式把适配的类的API转换成为目标类的API。
-Adapte</p>
-        
-    
-    <time datetime="2017-06-20T06:04:09.000Z" itemprop="datePublished">2017-06-20</time>
-  </a>
-</section>
-
-
-
-
-
-
-  
-<section class="post" itemscope itemprop="blogitem">
-  
-    <a href="/2017/06/07/原型模式/" title="原型模式" itemprop="url">
-  
-    <h1 itemprop="name">原型模式</h1>
-    
-     
-           <p itemprop="description" >原型模式使用原型实例指定创建对象的种类，并且通过拷贝这些原型创建新的对象。
-原型模式的结构图 
-
-抽象原型角色（Prototype）：它是声明克隆方法的接口，是所有具体原型类的公共父类，可以是抽象类也可以是接口，甚至还可以是具体实现类。
-具体原型角色（ConcreteProtot</p>
-        
-    
-    <time datetime="2017-06-07T06:28:04.000Z" itemprop="datePublished">2017-06-07</time>
-  </a>
-</section>
-
-
-
-
-
-
-  
-<section class="post" itemscope itemprop="blogitem">
-  
-    <a href="/2017/05/23/LinkedList源码解析/" title="LinkedList源码解析" itemprop="url">
-  
-    <h1 itemprop="name">LinkedList源码解析</h1>
-    
-     
-           <p itemprop="description" >LinkedList源码解析LinkedList是List接口链表的实现。基于链表实现的方式使得LinkedList在插入和删除时更优于ArrayList，而随机访问则比ArrayList逊色些。构造图如下:蓝色线条：继承绿色线条：接口实现
- 
-LinkedList是基于链表结构</p>
-        
-    
-    <time datetime="2017-05-23T05:50:21.000Z" itemprop="datePublished">2017-05-23</time>
-  </a>
-</section>
-
-
-
-
-
-
-  
-<section class="post" itemscope itemprop="blogitem">
-  
-    <a href="/2017/05/19/hexo同时托管到github和coding/" title="hexo同时托管到github和coding" itemprop="url">
-  
-    <h1 itemprop="name">hexo同时托管到github和coding</h1>
-    
-     
-           <p itemprop="description" >我们把hexo托管在github，但是毕竟github是国外的，访问速度上还是有点慢,所以就决定部署到coding，同时更新到github以及coding。
-_config.yml配置12345deploy:  type: git  repository:            </p>
-        
-    
-    <time datetime="2017-05-19T06:08:26.000Z" itemprop="datePublished">2017-05-19</time>
-  </a>
-</section>
-
-
-
-
-
-
-
-  <nav id="page-nav" class="clearfix unexpand">
-    <span class="page-number current">1</span><a class="page-number" href="/page/2/">2</a><a class="page-number" href="/page/3/">3</a><a class="extend next" rel="next" href="/page/2/">Next<span></span></a>
-  </nav>
-
+</header>
+<main class="wrap">
+<section id="notes">
+<div class="heading"><h2>技术笔记</h2><div id="filters" aria-label="按主题筛选"></div></div>
+<div id="posts">
+<a href="/2019/04/26/HashSet和TreeSet的区别/"><time>2019.04.26</time><strong>HashSet和TreeSet的区别</strong><small>Java</small></a>
+<a href="/2019/04/26/HashMap扩容机制/"><time>2019.04.26</time><strong>HashMap扩容机制</strong><small>Java</small></a>
+<a href="/2018/05/04/mydumper与myloader安装与使用/"><time>2018.05.04</time><strong>mydumper与loader安装与使用</strong><small>数据库</small></a>
+<a href="/2018/05/03/Otter单向同步搭建/"><time>2018.05.03</time><strong>Otter单向同步搭建</strong><small>数据库</small></a>
+<a href="/2018/01/26/更换电脑怎么部署hexo/"><time>2018.01.26</time><strong>更换电脑怎么部署hexo</strong><small>工具</small></a>
+<a href="/2017/08/21/Java集合大纲/"><time>2017.08.21</time><strong>Java集合大纲</strong><small>Java</small></a>
+<a href="/2017/06/20/适配器模式/"><time>2017.06.20</time><strong>适配器模式</strong><small>设计模式</small></a>
+<a href="/2017/06/07/原型模式/"><time>2017.06.07</time><strong>原型模式</strong><small>设计模式</small></a>
+<a href="/2017/05/23/LinkedList源码解析/"><time>2017.05.23</time><strong>LinkedList源码解析</strong><small>Java</small></a>
+<a href="/2017/05/19/设计模式简介/"><time>2017.05.19</time><strong>设计模式简介</strong><small>设计模式</small></a>
+<a href="/2017/05/19/hexo同时托管到github和coding/"><time>2017.05.19</time><strong>hexo同时托管到github和coding</strong><small>工具</small></a>
+<a href="/2017/05/18/Vim编辑器/"><time>2017.05.18</time><strong>Vim编辑器</strong><small>工具</small></a>
+<a href="/2017/05/17/Linux基本命令/"><time>2017.05.17</time><strong>Linux基本命令</strong><small>工具</small></a>
+<a href="/2017/05/16/ArrayList源码解析/"><time>2017.05.16</time><strong>ArrayList源码解析</strong><small>Java</small></a>
+<a href="/2017/05/04/建造者模式/"><time>2017.05.04</time><strong>建造者模式</strong><small>设计模式</small></a>
+<a href="/2017/05/03/单例模式/"><time>2017.05.03</time><strong>单例模式</strong><small>设计模式</small></a>
+<a href="/2017/05/02/简单工厂模式/"><time>2017.05.02</time><strong>简单工厂模式</strong><small>设计模式</small></a>
+<a href="/2017/05/02/抽象工厂模式/"><time>2017.05.02</time><strong>抽象工厂模式</strong><small>设计模式</small></a>
+<a href="/2017/05/02/工厂方法模式/"><time>2017.05.02</time><strong>工厂方法模式</strong><small>设计模式</small></a>
+<a href="/2017/04/28/hexo提交搜索引擎/"><time>2017.04.28</time><strong>hexo提交搜索引擎</strong><small>工具</small></a>
+<a href="/2017/04/28/hexo-jacman主题下载和配置/"><time>2017.04.28</time><strong>hexo+jacman主题下载和配置</strong><small>工具</small></a>
+<a href="/2017/04/28/hexo-github个人博客搭建/"><time>2017.04.28</time><strong>hexo+github个人博客搭建</strong><small>工具</small></a>
+<a href="/2017/04/28/Mycat学习笔记/"><time>2017.04.28</time><strong>Mycat学习笔记</strong><small>数据库</small></a>
 </div>
-      <div class="openaside"><a class="navbutton" href="#" title="显示侧边栏"></a></div>
-
-<div id="asidepart">
-<div class="closeaside"><a class="closebutton" href="#" title="隐藏侧边栏"></a></div>
-<aside class="clearfix">
-
-  
-
-
-  
-
-  
-<div class="tagslist">
-	<p class="asidetitle">标签</p>
-		<ul class="clearfix">
-		
-			
-				<li><a href="/tags/设计模式/" title="设计模式">设计模式<sup>8</sup></a></li>
-			
-		
-			
-				<li><a href="/tags/hexo系列/" title="hexo系列">hexo系列<sup>5</sup></a></li>
-			
-		
-			
-				<li><a href="/tags/Java集合/" title="Java集合">Java集合<sup>3</sup></a></li>
-			
-		
-			
-				<li><a href="/tags/面试/" title="面试">面试<sup>2</sup></a></li>
-			
-		
-			
-				<li><a href="/tags/Linux命令/" title="Linux命令">Linux命令<sup>2</sup></a></li>
-			
-		
-			
-				<li><a href="/tags/Otter/" title="Otter">Otter<sup>1</sup></a></li>
-			
-		
-			
-				<li><a href="/tags/MyCat/" title="MyCat">MyCat<sup>1</sup></a></li>
-			
-		
-			
-				<li><a href="/tags/mysql/" title="mysql">mysql<sup>1</sup></a></li>
-			
-		
-		</ul>
-</div>
-
-
-  <div class="linkslist">
-  <p class="asidetitle">友情链接</p>
-    <ul>
-        
-          <li>
-            
-            	<a href="http://www.xskh.club" target="_blank" title="向山看海 Blog">向山看海 Blog</a>
-            
-          </li>
-        
-    </ul>
-</div>
-
-  
-
-
-  <div class="rsspart">
-	<a href="/atom.xml" target="_blank" title="rss">RSS 订阅</a>
-</div>
-
-</aside>
-</div>
-    </div>
-    <footer><div id="footer" >
-	
-	<div class="line">
-		<span></span>
-		<div class="author"></div>
-	</div>
-	
-	
-	<section class="info">
-		<p> Less is more. <br/>
-			</p>
-	</section>
-	 
-	<div class="social-font" class="clearfix">
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-	</div>
-			
-		
-
-		<p class="copyright">
-		Powered by <a href="http://hexo.io" target="_blank" title="hexo">hexo</a> and Theme by <a href="https://github.com/wuchong/jacman" target="_blank" title="Jacman">Jacman</a> © 2020 
-		
-		<a href="/about" target="_blank" title="cclouds">cclouds</a>
-		
-		
-		</p>
-</div>
-</footer>
-    <script src="/js/jquery-2.0.3.min.js"></script>
-<script src="/js/jquery.imagesloaded.min.js"></script>
-<script src="/js/gallery.js"></script>
-<script src="/js/jquery.qrcode-0.12.0.min.js"></script>
-
-<script type="text/javascript">
-$(document).ready(function(){ 
-  $('.navbar').click(function(){
-    $('header nav').toggleClass('shownav');
-  });
-  var myWidth = 0;
-  function getSize(){
-    if( typeof( window.innerWidth ) == 'number' ) {
-      myWidth = window.innerWidth;
-    } else if( document.documentElement && document.documentElement.clientWidth) {
-      myWidth = document.documentElement.clientWidth;
-    };
-  };
-  var m = $('#main'),
-      a = $('#asidepart'),
-      c = $('.closeaside'),
-      o = $('.openaside');
-  c.click(function(){
-    a.addClass('fadeOut').css('display', 'none');
-    o.css('display', 'block').addClass('fadeIn');
-    m.addClass('moveMain');
-  });
-  o.click(function(){
-    o.css('display', 'none').removeClass('beforeFadeIn');
-    a.css('display', 'block').removeClass('fadeOut').addClass('fadeIn');      
-    m.removeClass('moveMain');
-  });
-  $(window).scroll(function(){
-    o.css("top",Math.max(80,260-$(this).scrollTop()));
-  });
-  
-  $(window).resize(function(){
-    getSize(); 
-    if (myWidth >= 1024) {
-      $('header nav').removeClass('shownav');
-    }else{
-      m.removeClass('moveMain');
-      a.css('display', 'block').removeClass('fadeOut');
-      o.css('display', 'none');
-        
-    }
-  });
-});
-</script>
-
-
-
-
-
-
-
-
-
-
-
-
-
-<link rel="stylesheet" href="/fancybox/jquery.fancybox.css" media="screen" type="text/css">
-<script src="/fancybox/jquery.fancybox.pack.js"></script>
-<script type="text/javascript">
-$(document).ready(function(){ 
-  $('.article-content').each(function(i){
-    $(this).find('img').each(function(){
-      if ($(this).parent().hasClass('fancybox')) return;
-      var alt = this.alt;
-      if (alt) $(this).after('<span class="caption">' + alt + '</span>');
-      $(this).wrap('<a href="' + this.src + '" title="' + alt + '" class="fancybox"></a>');
-    });
-    $(this).find('.fancybox').each(function(){
-      $(this).attr('rel', 'article' + i);
-    });
-  });
-  if($.fancybox){
-    $('.fancybox').fancybox();
+<button id="more" hidden>展开全部笔记 ↓</button>
+</section>
+<section id="about">
+<h2>关于我</h2>
+<p>我叫 cclouds。这里收录了我在 2017 至 2019 年间写下的技术笔记，从 Java 集合的底层实现，到数据库同步，再到用 Hexo 搭建这个博客。文章保留了当时的代码和环境，阅读时请留意版本差异。</p>
+<a href="https://github.com/cclouds">在 GitHub 找到我 ↗</a>
+</section>
+</main>
+<footer class="wrap">© cclouds <a href="/atom.xml">RSS 订阅</a><a href="#home">回到顶部 ↑</a></footer>
+<script>
+const posts = Array.from(document.querySelectorAll('#posts a'));
+const filters = document.querySelector('#filters');
+const more = document.querySelector('#more');
+function select(category, expanded = false) {
+  let count = 0;
+  for (const post of posts) {
+    const match = category === '全部' || post.querySelector('small').textContent === category;
+    if (match) count++;
+    post.hidden = !match || (!expanded && count > 6);
   }
-}); 
+  more.hidden = expanded || count <= 6;
+  more.textContent = '展开全部 ' + count + ' 篇 ↓';
+  more.onclick = () => select(category, true);
+  for (const button of filters.children) button.setAttribute('aria-pressed', button.textContent === category);
+}
+for (const category of ['全部','Java','设计模式','数据库','工具']) {
+  const button = document.createElement('button');
+  button.textContent = category;
+  button.onclick = () => select(category);
+  filters.append(button);
+}
+select('全部');
 </script>
-
-
-
-<!-- Analytics Begin -->
-
-
-
-<script>
-var _hmt = _hmt || [];
-(function() {
-  var hm = document.createElement("script");
-  hm.src = "//hm.baidu.com/hm.js?e6d1f421bbc9962127a50488f9ed37d1";
-  var s = document.getElementsByTagName("script")[0]; 
-  s.parentNode.insertBefore(hm, s);
-})();
-</script>
-
-
-
-<script type="text/javascript">var cnzz_protocol = (("https:" == document.location.protocol) ? " https://" : " http://");document.write(unescape("%3Cspan id='cnzz_stat_icon_1261820105'%3E%3C/span%3E%3Cscript src='" + cnzz_protocol + "s95.cnzz.com/z_stat.php%3Fid%3D1261820105' type='text/javascript'%3E%3C/script%3E"));</script>
-
-<!-- Analytics End -->
-
-<!-- Totop Begin -->
-
-	<div id="totop">
-	<a title="返回顶部"><img src="/img/scrollup.png"/></a>
-	</div>
-	<script src="/js/totop.js"></script>
-
-<!-- Totop End -->
-
-<!-- MathJax Begin -->
-<!-- mathjax config similar to math.stackexchange -->
-
-
-<!-- MathJax End -->
-
-<!-- Tiny_search Begin -->
-
-<!-- Tiny_search End -->
-
-<script>
-(function(){
-    var bp = document.createElement('script');
-    var curProtocol = window.location.protocol.split(':')[0];
-    if (curProtocol === 'https') {
-        bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';        
-    }
-    else {
-        bp.src = 'http://push.zhanzhang.baidu.com/push.js';
-    }
-    var s = document.getElementsByTagName("script")[0];
-    s.parentNode.insertBefore(bp, s);
-})();
-</script>
-
-  </body>
- </html>
+</body>
+</html>
