@@ -1,0 +1,21 @@
+css/home.css
+  s_2c423c1c4e0036::t_557278368edb08 74-100
+index.html
+  s_2c423c1c4e0036::t_052bc253a4ff97 7,16,22,27-62
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.1",
+  "base_commit_sha": "aa9c1ccd8796e16330994d3cce17c46eb5f5bba7",
+  "prompts": {},
+  "sessions": {
+    "s_2c423c1c4e0036": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a21ad5-08fa-76a1-8e84-ea2ded71834c",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "dongxiaopeng.dxp <dongxiaopeng.dxp@antgroup.com>"
+    }
+  }
+}
