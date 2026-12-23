@@ -4,10 +4,11 @@
 
 ## 本地预览
 
-使用 Node.js 22.12+ 和 pnpm 10。
+使用 Node.js 24 和 pnpm 10.33.0。
 
 ```sh
 pnpm install --frozen-lockfile
+pnpm audit
 pnpm exec playwright install chromium
 pnpm build
 pnpm test
@@ -15,6 +16,8 @@ pnpm preview
 ```
 
 构建会更新站点根目录的 HTML、搜索索引和站点地图。预览和浏览器测试使用 dist。提交时一并提交源文件和根目录生成的静态文件。
+
+SVGO 4.1.0 的选择器依赖在 package.json 中单独指定修复版本。升级 SVGO 时，检查上游是否已采用 css-what 8.1 和 domutils 4.1 或更高版本，满足后移除对应的 overrides。
 
 ## 写文章
 

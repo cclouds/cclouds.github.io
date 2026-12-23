@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs'
 import matter from 'gray-matter'
 import MarkdownIt from 'markdown-it'
-import {load} from 'cheerio'
+import {JSDOM} from 'jsdom'
 
 const md = new MarkdownIt()
 export const posts = readdirSync('content').filter(f=>f.endsWith('.md')).map(f=>{
@@ -9,11 +9,15 @@ export const posts = readdirSync('content').filter(f=>f.endsWith('.md')).map(f=>
   const {path,title,topic,date,tags} = data
   if(!/^\/\d{4}\/\d\d\/\d\d\/[^/]+\/$/.test(path) || typeof date!=='string' || !title || !topic)
     throw Error('请检查文章元数据 '+f)
-  const $ = load(data.legacy ? content : md.render(content),null,false)
-  if(!data.legacy) $('h1,h2,h3,h4,h5,h6').each((i,h)=>{ $(h).attr('id','section-'+(i+1)) })
-  const html = data.legacy ? content : $.html()
-  $('.gutter').remove()
-  return {path,title,topic,date,tags:tags??[],html,text:$.text().replace(/\s+/g,' ').trim()}
+  const fragment = JSDOM.fragment(data.legacy ? content : md.render(content))
+  const body = fragment.ownerDocument.createElement('div')
+  body.append(fragment)
+  if (!data.legacy) {
+    body.querySelectorAll('h1,h2,h3,h4,h5,h6').forEach((h,i)=>{ h.id = 'section-'+(i+1) })
+  }
+  const html = data.legacy ? content : body.innerHTML
+  body.querySelectorAll('.gutter').forEach(el=>el.remove())
+  return {path,title,topic,date,tags:tags??[],html,text:body.textContent.replace(/\s+/g,' ').trim()}
 }).sort((a,b)=>b.date.localeCompare(a.date))
 if(new Set(posts.map(p=>p.path)).size!==posts.length) throw Error('文章路径重复')
 export const notes = posts.filter(p=>p.path!='/2018/01/26/test/' && p.path!='/2018/05/04/mydumper与loader安装与使用/')

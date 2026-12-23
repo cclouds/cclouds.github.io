@@ -1,6 +1,6 @@
 import {chromium} from 'playwright'
 import {preview} from 'astro'
-import {load} from 'cheerio'
+import {JSDOM} from 'jsdom'
 import {existsSync,readFileSync,readdirSync} from 'node:fs'
 import assert from 'node:assert/strict'
 
@@ -9,17 +9,18 @@ const errors=[]
 for(const file of readdirSync('dist',{recursive:true}).filter(f=>f.endsWith('index.html'))){
   const route='/'+file.slice(0,-10)
   routes.push(route)
-  const $=load(readFileSync('dist/'+file,'utf8'))
-  const ids=new Set($('[id]').toArray().map(el=>el.attribs.id))
-  $('a[href],img[src],script[src],link[href]').each((_,el)=>{
-    const link=$(el).attr('href')??$(el).attr('src')
+  const {window}=new JSDOM(readFileSync('dist/'+file,'utf8'))
+  const doc=window.document
+  doc.querySelectorAll('a[href],img[src],script[src],link[href]').forEach(el=>{
+    const link=el.getAttribute('href')??el.getAttribute('src')
     if (/^https?:/.test(link) && !link.startsWith('https://cclouds.github.io/')) return
     const url=new URL(link,'https://cclouds.github.io'+route)
     if (url.hostname!=='cclouds.github.io') return
     const target=decodeURIComponent(url.pathname)
     if(!existsSync('dist'+target)) errors.push(route+' → '+target)
-    if(target===route && url.hash && !ids.has(decodeURIComponent(url.hash.slice(1)))) errors.push(route+' '+url.hash)
+    if(target===route && url.hash && !doc.getElementById(decodeURIComponent(url.hash.slice(1)))) errors.push(route+' '+url.hash)
   })
+  window.close()
 }
 console.log(routes.length+' pages')
 const server=await preview({server:{host:'127.0.0.1',port:4358}})
@@ -50,6 +51,8 @@ try{
   await page.click('nav .logo')
   await page.waitForURL('**/')
   await page.keyboard.press('Control+k')
+  await page.fill('#finder input','二次元')
+  await page.waitForSelector('#results a[href="/#about"]')
   await page.fill('#finder input','HashMap扩容机制')
   await page.waitForSelector('#results a')
   await page.keyboard.press('Enter')

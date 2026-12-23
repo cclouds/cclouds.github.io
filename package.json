@@ -1,1 +1,31 @@
-{"name":"cclouds-home","type":"module","private":true,"scripts":{"build":"astro build && node scripts/publish.mjs","preview":"astro preview","test":"node scripts/check.mjs"},"devDependencies":{"@types/markdown-it":"^14.2.0","@types/node":"^22.20.8","astro":"^6.4.8","cheerio":"1.1.2","gray-matter":"^4.0.3","markdown-it":"^15.2.1","playwright":"1.62.1","typescript":"^5.9.3"}}
+{
+  "name": "cclouds-home",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "astro build && node scripts/publish.mjs",
+    "preview": "astro preview",
+    "test": "node scripts/check.mjs"
+  },
+  "devDependencies": {
+    "@types/jsdom": "^30.0.0",
+    "@types/markdown-it": "^14.2.0",
+    "@types/node": "^22.20.8",
+    "astro": "^7.5.3",
+    "gray-matter": "^4.0.3",
+    "jsdom": "^31.3.0",
+    "markdown-it": "^15.2.1",
+    "playwright": "1.62.1",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": "^22.23.4 || ^24.15.0 || >=26.0.0"
+  },
+  "packageManager": "pnpm@10.33.0",
+  "pnpm": {
+    "overrides": {
+      "svgo@4.1.0>css-select": "7.0.0",
+      "svgo@4.1.0>css-what": "^8.1.0"
+    }
+  }
+}
