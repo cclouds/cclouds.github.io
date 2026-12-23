@@ -1,44 +1,27 @@
-<!doctype html>
-<html lang="zh-CN">
-<head>
-<meta charset="utf-8">
-<title>HashMap扩容机制 | cclouds</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="author" content="cclouds">
-<meta name="description" content="jdk1.7###扩容必须满足两个条件： 1、 存放新值的时候当前已有元素的个数必须大于等于阈值 2、 存放新值的时候当前存放数据发生hash碰撞（当前key计算的hash值换算出来的数组下标位置已经存在值) 源码:put方法 12345678910111213141516171819202122232425262728293031public V put(K key, V value) &amp;#12">
-<meta name="keywords" content="面试">
-<meta property="og:type" content="article">
-<meta property="og:title" content="HashMap扩容机制">
-<meta property="og:url" content="https://cclouds.github.io/2019/04/26/HashMap扩容机制/index.html">
-<meta property="og:site_name" content="cclouds">
-<meta property="og:description" content="jdk1.7###扩容必须满足两个条件： 1、 存放新值的时候当前已有元素的个数必须大于等于阈值 2、 存放新值的时候当前存放数据发生hash碰撞（当前key计算的hash值换算出来的数组下标位置已经存在值) 源码:put方法 12345678910111213141516171819202122232425262728293031public V put(K key, V value) &amp;#12">
-<meta property="og:locale" content="zh-CN">
-<meta property="og:updated_time" content="2019-04-26T06:16:10.800Z">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="HashMap扩容机制">
-<meta name="twitter:description" content="jdk1.7###扩容必须满足两个条件： 1、 存放新值的时候当前已有元素的个数必须大于等于阈值 2、 存放新值的时候当前存放数据发生hash碰撞（当前key计算的hash值换算出来的数组下标位置已经存在值) 源码:put方法 12345678910111213141516171819202122232425262728293031public V put(K key, V value) &amp;#12">
-<link rel="icon" href="/img/mountain.svg">
-<link rel="alternate" type="application/atom+xml" href="/atom.xml">
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HashMap扩容机制 · cclouds</title><meta name="description" content="HashMap扩容机制 · Java">
+<link rel="canonical" href="https://cclouds.github.io/2019/04/26/HashMap%E6%89%A9%E5%AE%B9%E6%9C%BA%E5%88%B6/">
+<link rel="icon" href="/img/neko.svg"><link rel="alternate" type="application/atom+xml" href="/atom.xml">
+<script>
+try { document.documentElement.dataset.theme=localStorage.theme||'' } catch {}
+if (!document.documentElement.dataset.theme) document.documentElement.dataset.theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'
+</script>
 <link rel="stylesheet" href="/css/home.css">
 <link rel="stylesheet" href="/css/article.css">
-<script defer src="/js/article.js"></script>
-</head>
-<body>
-<header id="home">
-<nav class="wrap" aria-label="主导航">
-<a class="brand" href="/"><img src="/img/mountain.svg" width="44" height="34" alt="">cclouds</a>
-<a href="/#home">首页</a><a href="/#notes">技术笔记</a><a href="/#about">关于我</a>
-<a class="github" href="https://github.com/cclouds" aria-label="GitHub 个人主页"><svg width="21" height="21" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.39v-1.49c-2.23.48-2.7-1.07-2.7-1.07-.37-.92-.9-1.17-.9-1.17-.72-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.96 0-.87.31-1.59.83-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.22 2.2.82a7.7 7.7 0 0 1 4 0c1.52-1.04 2.19-.82 2.19-.82.44 1.1.16 1.92.08 2.12.52.56.83 1.28.83 2.15 0 3.08-1.88 3.75-3.66 3.95.29.25.54.74.54 1.49v2.32c0 .22.15.47.55.39A8 8 0 0 0 8 0Z"/></svg><span>GitHub ↗</span></a>
-</nav>
-<div class="wrap mast">
-<div class="hello"><a href="/#notes">技术笔记</a> / <time datetime="2019-04-26">2019.04.26</time></div>
-<h1>HashMap扩容机制</h1>
-<div class="byline"><a href="/#about">cclouds</a> <a href="/tags/面试/">面试</a></div>
-</div>
+<script defer src="/js/site.js"></script>
+</head><body id="home">
+<nav class="wrap"><a class="logo" href="/"><img src="/img/neko.svg" width="34" height="34" alt="">cclouds</a>
+<div class="links"><a href="/#home">首页</a><a href="/#works">我的作品</a><a href="/#about">关于我</a></div>
+<button id="search" aria-label="搜索全站"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"></circle><path d="m15 15 6 6"></path></svg><kbd>⌘ K</kbd></button>
+<button id="theme" aria-label="切换深浅色"><svg viewBox="0 0 24 24"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"></path></svg></button></nav>
+
+<header class="wrap mast"><a href="/archives/">← 历史归档</a><h1>HashMap扩容机制</h1>
+<div class="byline"><time>2019-04-26</time><a href="/#about">cclouds</a><a href="/tags/面试/">面试</a></div>
+<p class="age-note">本文写于 2019 年，部分内容可能已过时。请以当前版本的文档为准。</p>
 </header>
-<main class="wrap">
-<article>
-<div class="article-content">
+<main class="wrap"><article><div class="article-content">
 <h2 id="jdk1-7"><a href="#jdk1-7" class="headerlink" title="jdk1.7"></a>jdk1.7</h2><h3 id="扩容必须满足两个条件：">扩容必须满足两个条件：</h3>
 <p>1、 存放新值的时候当前已有元素的个数必须大于等于阈值</p>
 <p>2、 存放新值的时候当前存放数据发生hash碰撞（当前key计算的hash值换算出来的数组下标位置已经存在值)</p>
@@ -63,14 +46,11 @@
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">final</span> Node&lt;K,V&gt;[] resize() &#123;</span><br><span class="line">        Node&lt;K,V&gt;[] oldTab = table;</span><br><span class="line">        <span class="keyword">int</span> oldCap = (oldTab == <span class="keyword">null</span>) ? <span class="number">0</span> : oldTab.length;</span><br><span class="line">        <span class="keyword">int</span> oldThr = threshold;</span><br><span class="line">        <span class="keyword">int</span> newCap, newThr = <span class="number">0</span>;</span><br><span class="line">        <span class="keyword">if</span> (oldCap &gt; <span class="number">0</span>) &#123;</span><br><span class="line">            <span class="keyword">if</span> (oldCap &gt;= MAXIMUM_CAPACITY) &#123;</span><br><span class="line">                threshold = Integer.MAX_VALUE;</span><br><span class="line">                <span class="keyword">return</span> oldTab;</span><br><span class="line">            &#125;</span><br><span class="line">            <span class="keyword">else</span> <span class="keyword">if</span> ((newCap = oldCap &lt;&lt; <span class="number">1</span>) &lt; MAXIMUM_CAPACITY &amp;&amp;</span><br><span class="line">                     oldCap &gt;= DEFAULT_INITIAL_CAPACITY)</span><br><span class="line">                newThr = oldThr &lt;&lt; <span class="number">1</span>; <span class="comment">// double threshold</span></span><br><span class="line">        &#125;</span><br><span class="line">        <span class="keyword">else</span> <span class="keyword">if</span> (oldThr &gt; <span class="number">0</span>) <span class="comment">// initial capacity was placed in threshold</span></span><br><span class="line">            newCap = oldThr;</span><br><span class="line">        <span class="keyword">else</span> &#123;               <span class="comment">// zero initial threshold signifies using defaults</span></span><br><span class="line">            newCap = DEFAULT_INITIAL_CAPACITY;</span><br><span class="line">            newThr = (<span class="keyword">int</span>)(DEFAULT_LOAD_FACTOR * DEFAULT_INITIAL_CAPACITY);</span><br><span class="line">        &#125;</span><br><span class="line">        <span class="keyword">if</span> (newThr == <span class="number">0</span>) &#123;</span><br><span class="line">            <span class="keyword">float</span> ft = (<span class="keyword">float</span>)newCap * loadFactor;</span><br><span class="line">            newThr = (newCap &lt; MAXIMUM_CAPACITY &amp;&amp; ft &lt; (<span class="keyword">float</span>)MAXIMUM_CAPACITY ?</span><br><span class="line">                      (<span class="keyword">int</span>)ft : Integer.MAX_VALUE);</span><br><span class="line">        &#125;</span><br><span class="line">        threshold = newThr;</span><br><span class="line">        <span class="meta">@SuppressWarnings</span>(&#123;<span class="string">"rawtypes"</span>,<span class="string">"unchecked"</span>&#125;)</span><br><span class="line">            Node&lt;K,V&gt;[] newTab = (Node&lt;K,V&gt;[])<span class="keyword">new</span> Node[newCap];</span><br><span class="line">        table = newTab;</span><br><span class="line">        <span class="keyword">if</span> (oldTab != <span class="keyword">null</span>) &#123;</span><br><span class="line">            <span class="keyword">for</span> (<span class="keyword">int</span> j = <span class="number">0</span>; j &lt; oldCap; ++j) &#123;</span><br><span class="line">                Node&lt;K,V&gt; e;</span><br><span class="line">                <span class="keyword">if</span> ((e = oldTab[j]) != <span class="keyword">null</span>) &#123;</span><br><span class="line">                    oldTab[j] = <span class="keyword">null</span>;</span><br><span class="line">                    <span class="keyword">if</span> (e.next == <span class="keyword">null</span>)</span><br><span class="line">                        newTab[e.hash &amp; (newCap - <span class="number">1</span>)] = e;</span><br><span class="line">                    <span class="keyword">else</span> <span class="keyword">if</span> (e <span class="keyword">instanceof</span> TreeNode)</span><br><span class="line">                        ((TreeNode&lt;K,V&gt;)e).split(<span class="keyword">this</span>, newTab, j, oldCap);</span><br><span class="line">                    <span class="keyword">else</span> &#123; <span class="comment">// preserve order</span></span><br><span class="line">                        Node&lt;K,V&gt; loHead = <span class="keyword">null</span>, loTail = <span class="keyword">null</span>;</span><br><span class="line">                        Node&lt;K,V&gt; hiHead = <span class="keyword">null</span>, hiTail = <span class="keyword">null</span>;</span><br><span class="line">                        Node&lt;K,V&gt; next;</span><br><span class="line">                        <span class="keyword">do</span> &#123;</span><br><span class="line">                            next = e.next;</span><br><span class="line">                            <span class="keyword">if</span> ((e.hash &amp; oldCap) == <span class="number">0</span>) &#123;</span><br><span class="line">                                <span class="keyword">if</span> (loTail == <span class="keyword">null</span>)</span><br><span class="line">                                    loHead = e;</span><br><span class="line">                                <span class="keyword">else</span></span><br><span class="line">                                    loTail.next = e;</span><br><span class="line">                                loTail = e;</span><br><span class="line">                            &#125;</span><br><span class="line">                            <span class="keyword">else</span> &#123;</span><br><span class="line">                                <span class="keyword">if</span> (hiTail == <span class="keyword">null</span>)</span><br><span class="line">                                    hiHead = e;</span><br><span class="line">                                <span class="keyword">else</span></span><br><span class="line">                                    hiTail.next = e;</span><br><span class="line">                                hiTail = e;</span><br><span class="line">                            &#125;</span><br><span class="line">                        &#125; <span class="keyword">while</span> ((e = next) != <span class="keyword">null</span>);</span><br><span class="line">                        <span class="keyword">if</span> (loTail != <span class="keyword">null</span>) &#123;</span><br><span class="line">                            loTail.next = <span class="keyword">null</span>;</span><br><span class="line">                            newTab[j] = loHead;</span><br><span class="line">                        &#125;</span><br><span class="line">                        <span class="keyword">if</span> (hiTail != <span class="keyword">null</span>) &#123;</span><br><span class="line">                            hiTail.next = <span class="keyword">null</span>;</span><br><span class="line">                            newTab[j + oldCap] = hiHead;</span><br><span class="line">                        &#125;</span><br><span class="line">                    &#125;</span><br><span class="line">                &#125;</span><br><span class="line">            &#125;</span><br><span class="line">        &#125;</span><br><span class="line">        <span class="keyword">return</span> newTab;</span><br><span class="line">    &#125;</span><br></pre></td></tr></table></figure>
 <h3 id="总结-1"><a href="#总结-1" class="headerlink" title="总结"></a>总结</h3><p>Hashmap的扩容只需要满足：当前数据存储的数量（即size()）大小必须大于等于阈值；</p>
 </div>
-<div class="actions">
-<button id="share">复制文章链接</button>
-<button id="comments">加载评论</button>
-</div>
+<div class="actions"><button id="share">复制链接</button><button id="comments">加载评论</button></div>
 <div id="disqus_thread"></div>
-<div class="related"><a href="/#notes">← 技术笔记</a><a href="/2019/04/26/HashSet和TreeSet的区别/">HashSet和TreeSet的区别</a></div>
-</article>
-</main>
-<footer class="wrap">© cclouds <a href="/archives/">归档</a><a href="/tags/">标签</a><a href="/atom.xml">RSS</a><a href="#home">回到顶部 ↑</a></footer>
-</body>
-</html>
+<div class="related"><a href="/2019/04/26/HashSet和TreeSet的区别/">HashSet和TreeSet的区别 →</a></div>
+</article></main><script defer src="/js/article.js"></script>
+
+<footer class="wrap"><span>© cclouds</span><a id="notes" href="/archives/">历史归档</a><a href="/atom.xml">RSS</a></footer>
+<dialog id="finder" aria-label="搜索全站"><div><input type="search" placeholder="搜索作品、笔记和正文" aria-label="关键词" autofocus><button aria-label="关闭搜索">关闭</button></div><div id="results" aria-live="polite"></div></dialog>
+</body></html>

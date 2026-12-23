@@ -1,124 +1,43 @@
-<!doctype html>
-<html lang="zh-CN">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>cclouds · 个人主页与技术笔记</title>
-<meta name="description" content="cclouds 的个人主页，展示两款 macOS 作品，分享 Java 源码、设计模式、数据库和开发工具的学习笔记。">
-<link rel="icon" href="/img/mountain.svg">
-<link rel="alternate" type="application/atom+xml" href="/atom.xml">
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>个人主页 · cclouds</title><meta name="description" content="cclouds 的个人主页，展示 macOS 工具和亲子游戏。">
+<link rel="canonical" href="https://cclouds.github.io/">
+<link rel="icon" href="/img/neko.svg"><link rel="alternate" type="application/atom+xml" href="/atom.xml">
+<script>
+try { document.documentElement.dataset.theme=localStorage.theme||'' } catch {}
+if (!document.documentElement.dataset.theme) document.documentElement.dataset.theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'
+</script>
 <link rel="stylesheet" href="/css/home.css">
-</head>
-<body>
-<header id="home">
-<nav class="wrap" aria-label="主导航">
-<a class="brand" href="/"><img src="/img/mountain.svg" width="44" height="34" alt="">cclouds</a>
-<a href="#home">首页</a><a href="#works">我的作品</a><a href="#notes">技术笔记</a><a href="#about">关于我</a>
-<a class="github" href="https://github.com/cclouds" aria-label="GitHub 个人主页"><svg width="21" height="21" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.39v-1.49c-2.23.48-2.7-1.07-2.7-1.07-.37-.92-.9-1.17-.9-1.17-.72-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.96 0-.87.31-1.59.83-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.22 2.2.82a7.7 7.7 0 0 1 4 0c1.52-1.04 2.19-.82 2.19-.82.44 1.1.16 1.92.08 2.12.52.56.83 1.28.83 2.15 0 3.08-1.88 3.75-3.66 3.95.29.25.54.74.54 1.49v2.32c0 .22.15.47.55.39A8 8 0 0 0 8 0Z"/></svg><span>GitHub ↗</span></a>
-</nav>
-<div class="intro wrap">
-<div class="hello">你好，我是</div>
-<h1>cclouds<span>.</span></h1>
-<p>做一些 macOS 小工具，写一些后端开发笔记。</p>
-<a class="cta" href="#notes">浏览技术笔记 <span>↓</span></a>
-</div>
-</header>
+
+<script defer src="/js/site.js"></script>
+</head><body id="home">
+<nav class="wrap"><a class="logo" href="/"><img src="/img/neko.svg" width="34" height="34" alt="">cclouds</a>
+<div class="links"><a href="/#home">首页</a><a href="/#works">我的作品</a><a href="/#about">关于我</a></div>
+<button id="search" aria-label="搜索全站"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"></circle><path d="m15 15 6 6"></path></svg><kbd>⌘ K</kbd></button>
+<button id="theme" aria-label="切换深浅色"><svg viewBox="0 0 24 24"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"></path></svg></button></nav>
+
+<header class="sky"><div class="wrap">
+<div class="greet">你好，我是</div><h1>cclouds<span>.</span></h1>
+<div class="buttons"><a class="primary" href="#works">我的作品 ↓</a></div>
+</div></header>
 <main class="wrap">
-<section id="works" aria-labelledby="works-title">
-<h2 id="works-title">我的作品</h2>
-<div class="projects">
-<article>
-<div class="project-title">
-<svg aria-hidden="true" viewBox="0 0 64 64">
-  <defs><linearGradient id="morning" x2="0" y2="1"><stop stop-color="#ffdbad"/><stop offset="1" stop-color="#f79a73"/></linearGradient></defs>
-  <path fill="url(#morning)" d="M0 0h64v64H0z"/>
-  <circle cx="33" cy="26" r="12" fill="#fff9d7"/>
-  <path fill="#ab7d8b" d="M0 30l12-9 21 19 18-15 13 6v33H0z"/>
-  <path fill="#584f71" d="M0 30l18 6 12 8 15-7 19-5v32H0z"/>
-  <path fill="#ffdfb7" d="M31 43q23 3 4 8T50 64H15q-2-8 14-11t2-10"/>
-</svg>
-<h3>Dawn Community</h3>
-</div>
-<p>本地优先的 macOS 个人助手。把对话转成待办，交给编程智能体执行，再回到会话里查看改动、验收结果。</p>
-<small>私有仓库</small>
-</article>
-<article>
-<div class="project-title">
-<svg aria-hidden="true" viewBox="0 0 64 64">
-  <defs><linearGradient id="evening" x2="0" y2="1"><stop stop-color="#15394b"/><stop offset="1" stop-color="#519997"/></linearGradient></defs>
-  <path fill="url(#evening)" d="M0 0h64v64H0z"/>
-  <circle cx="33" cy="32" r="15" fill="#ffbc86"/>
-  <path fill="#fff5ca" d="M15 9l1 4 4 1-4 1-1 4-1-4-4-1 4-1ZM49 12h2v2h-2z"/>
-  <path fill="#78c8b7" d="M0 31q20 18 42 5t22-6v34H0z"/>
-  <path fill="#236273" d="M0 35q28-6 43 6t21 1v22H0z"/>
-  <path fill="#15394b" d="M0 48q15 11 39 0t25-9v25H0z"/>
-</svg>
-<h3>Dusk Community</h3>
-</div>
-<p>macOS 原生网络分流工具。为不同 AI 应用选择独立线路，实时查看延迟和流量，线路故障时自动切换到备用节点。</p>
-<small>私有仓库</small>
-</article>
-</div>
-</section>
-<section id="notes">
-<div class="heading"><h2>技术笔记</h2><div id="filters" aria-label="按主题筛选"></div></div>
-<div id="posts">
-<a href="/2019/04/26/HashSet和TreeSet的区别/"><time>2019.04.26</time><strong>HashSet和TreeSet的区别</strong><small>Java</small></a>
-<a href="/2019/04/26/HashMap扩容机制/"><time>2019.04.26</time><strong>HashMap扩容机制</strong><small>Java</small></a>
-<a href="/2018/05/04/mydumper与myloader安装与使用/"><time>2018.05.04</time><strong>mydumper与loader安装与使用</strong><small>数据库</small></a>
-<a href="/2018/05/03/Otter单向同步搭建/"><time>2018.05.03</time><strong>Otter单向同步搭建</strong><small>数据库</small></a>
-<a href="/2018/01/26/更换电脑怎么部署hexo/"><time>2018.01.26</time><strong>更换电脑怎么部署hexo</strong><small>工具</small></a>
-<a href="/2017/08/21/Java集合大纲/"><time>2017.08.21</time><strong>Java集合大纲</strong><small>Java</small></a>
-<a href="/2017/06/20/适配器模式/"><time>2017.06.20</time><strong>适配器模式</strong><small>设计模式</small></a>
-<a href="/2017/06/07/原型模式/"><time>2017.06.07</time><strong>原型模式</strong><small>设计模式</small></a>
-<a href="/2017/05/23/LinkedList源码解析/"><time>2017.05.23</time><strong>LinkedList源码解析</strong><small>Java</small></a>
-<a href="/2017/05/19/设计模式简介/"><time>2017.05.19</time><strong>设计模式简介</strong><small>设计模式</small></a>
-<a href="/2017/05/19/hexo同时托管到github和coding/"><time>2017.05.19</time><strong>hexo同时托管到github和coding</strong><small>工具</small></a>
-<a href="/2017/05/18/Vim编辑器/"><time>2017.05.18</time><strong>Vim编辑器</strong><small>工具</small></a>
-<a href="/2017/05/17/Linux基本命令/"><time>2017.05.17</time><strong>Linux基本命令</strong><small>工具</small></a>
-<a href="/2017/05/16/ArrayList源码解析/"><time>2017.05.16</time><strong>ArrayList源码解析</strong><small>Java</small></a>
-<a href="/2017/05/04/建造者模式/"><time>2017.05.04</time><strong>建造者模式</strong><small>设计模式</small></a>
-<a href="/2017/05/03/单例模式/"><time>2017.05.03</time><strong>单例模式</strong><small>设计模式</small></a>
-<a href="/2017/05/02/简单工厂模式/"><time>2017.05.02</time><strong>简单工厂模式</strong><small>设计模式</small></a>
-<a href="/2017/05/02/抽象工厂模式/"><time>2017.05.02</time><strong>抽象工厂模式</strong><small>设计模式</small></a>
-<a href="/2017/05/02/工厂方法模式/"><time>2017.05.02</time><strong>工厂方法模式</strong><small>设计模式</small></a>
-<a href="/2017/04/28/hexo提交搜索引擎/"><time>2017.04.28</time><strong>hexo提交搜索引擎</strong><small>工具</small></a>
-<a href="/2017/04/28/hexo-jacman主题下载和配置/"><time>2017.04.28</time><strong>hexo+jacman主题下载和配置</strong><small>工具</small></a>
-<a href="/2017/04/28/hexo-github个人博客搭建/"><time>2017.04.28</time><strong>hexo+github个人博客搭建</strong><small>工具</small></a>
-<a href="/2017/04/28/Mycat学习笔记/"><time>2017.04.28</time><strong>Mycat学习笔记</strong><small>数据库</small></a>
-</div>
-<button id="more" hidden>展开全部笔记 ↓</button>
-</section>
+<section id="works"><h2 id="works-title">我的作品</h2>
+<div class="cards"><a href="/works/dawn/">
+<div class="shot dawn"><img src="/img/works/dawn.png" alt="待办列表 · 示例任务"></div>
+<h3>Dawn Community<span>↗</span></h3><p>把零散的想法、提醒和代码任务放在一起。</p></a><a href="/works/dusk/">
+<div class="shot dusk"><img src="/img/works/dusk.png" alt="网络概览 · V1.4 示例节点"></div>
+<h3>Dusk Community<span>↗</span></h3><p>为常用 AI 应用分别选线路，随时查看网络状态。</p></a><a href="/works/playlearn/">
+<div class="shot playlearn"><img src="/img/works/playlearn.png" alt="游戏大厅 · 两种冒险模式"></div>
+<h3>PlayLearn<span>↗</span></h3><p>把小学练习变成能和孩子一起玩的冒险游戏。</p></a></div></section>
 <section id="about">
 <h2>关于我</h2>
-<p>我叫 cclouds。这里收录了我在 2017 至 2019 年间写下的技术笔记，从 Java 集合的底层实现，到数据库同步，再到用 Hexo 搭建这个博客。文章保留了当时的代码和环境，阅读时请留意版本差异。</p>
+<p>我是 cclouds，一名开发者，也是一位爸爸。</p>
+<p>喜欢编程、二次元和折腾各种有趣的东西。最近在探索 AI 与个人软件开发的更多可能，也在尝试把自己的想法做成真正好用的产品。</p>
+<p>保持好奇，持续创造。</p>
 <a href="https://github.com/cclouds">在 GitHub 找到我 ↗</a>
 </section>
 </main>
-<footer class="wrap">© cclouds <a href="/archives/">归档</a><a href="/tags/">标签</a><a href="/atom.xml">RSS</a><a href="#home">回到顶部 ↑</a></footer>
-<script>
-const posts = Array.from(document.querySelectorAll('#posts a'));
-const filters = document.querySelector('#filters');
-const more = document.querySelector('#more');
-function select(category, expanded = false) {
-  let count = 0;
-  for (const post of posts) {
-    const match = category === '全部' || post.querySelector('small').textContent === category;
-    if (match) count++;
-    post.hidden = !match || (!expanded && count > 6);
-  }
-  more.hidden = expanded || count <= 6;
-  more.textContent = '展开全部 ' + count + ' 篇 ↓';
-  more.onclick = () => select(category, true);
-  for (const button of filters.children) button.setAttribute('aria-pressed', button.textContent === category);
-}
-for (const category of ['全部','Java','设计模式','数据库','工具']) {
-  const button = document.createElement('button');
-  button.textContent = category;
-  button.onclick = () => select(category);
-  filters.append(button);
-}
-select('全部');
-</script>
-</body>
-</html>
+<footer class="wrap"><span>© cclouds</span><a id="notes" href="/archives/">历史归档</a><a href="/atom.xml">RSS</a></footer>
+<dialog id="finder" aria-label="搜索全站"><div><input type="search" placeholder="搜索作品、笔记和正文" aria-label="关键词" autofocus><button aria-label="关闭搜索">关闭</button></div><div id="results" aria-live="polite"></div></dialog>
+</body></html>

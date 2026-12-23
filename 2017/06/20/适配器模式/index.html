@@ -1,48 +1,27 @@
-<!doctype html>
-<html lang="zh-CN">
-<head>
-<meta charset="utf-8">
-<title>适配器模式 | cclouds</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="author" content="cclouds">
-<meta name="description" content="适配器模式把一个类的接口变换成客户端所期待的另一种接口，从而使原本因接口不匹配而无法在一起工作的两个类能够在一起工作。 适配器模式的结构适配器模式有类的适配器模式和对象的适配器模式两种不同的形式。 类适配器模式类的适配器模式把适配的类的API转换成为目标类的API。 Adaptee类并没有sampleOperation2()方法，而客户端则期待这个方法。为使客户端能够使用Adaptee类，提供一个">
-<meta name="keywords" content="设计模式">
-<meta property="og:type" content="article">
-<meta property="og:title" content="适配器模式">
-<meta property="og:url" content="https://cclouds.github.io/2017/06/20/适配器模式/index.html">
-<meta property="og:site_name" content="cclouds">
-<meta property="og:description" content="适配器模式把一个类的接口变换成客户端所期待的另一种接口，从而使原本因接口不匹配而无法在一起工作的两个类能够在一起工作。 适配器模式的结构适配器模式有类的适配器模式和对象的适配器模式两种不同的形式。 类适配器模式类的适配器模式把适配的类的API转换成为目标类的API。 Adaptee类并没有sampleOperation2()方法，而客户端则期待这个方法。为使客户端能够使用Adaptee类，提供一个">
-<meta property="og:locale" content="zh-CN">
-<meta property="og:image" content="http://or5xsfurn.bkt.clouddn.com/17-6-20/56954379.jpg">
-<meta property="og:image" content="http://or5xsfurn.bkt.clouddn.com/17-6-20/40229395.jpg">
-<meta property="og:image" content="http://or5xsfurn.bkt.clouddn.com/17-6-20/97991303.jpg">
-<meta property="og:updated_time" content="2017-06-20T06:32:33.343Z">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="适配器模式">
-<meta name="twitter:description" content="适配器模式把一个类的接口变换成客户端所期待的另一种接口，从而使原本因接口不匹配而无法在一起工作的两个类能够在一起工作。 适配器模式的结构适配器模式有类的适配器模式和对象的适配器模式两种不同的形式。 类适配器模式类的适配器模式把适配的类的API转换成为目标类的API。 Adaptee类并没有sampleOperation2()方法，而客户端则期待这个方法。为使客户端能够使用Adaptee类，提供一个">
-<meta name="twitter:image" content="http://or5xsfurn.bkt.clouddn.com/17-6-20/56954379.jpg">
-<link rel="icon" href="/img/mountain.svg">
-<link rel="alternate" type="application/atom+xml" href="/atom.xml">
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>适配器模式 · cclouds</title><meta name="description" content="适配器模式 · 设计模式">
+<link rel="canonical" href="https://cclouds.github.io/2017/06/20/%E9%80%82%E9%85%8D%E5%99%A8%E6%A8%A1%E5%BC%8F/">
+<link rel="icon" href="/img/neko.svg"><link rel="alternate" type="application/atom+xml" href="/atom.xml">
+<script>
+try { document.documentElement.dataset.theme=localStorage.theme||'' } catch {}
+if (!document.documentElement.dataset.theme) document.documentElement.dataset.theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'
+</script>
 <link rel="stylesheet" href="/css/home.css">
 <link rel="stylesheet" href="/css/article.css">
-<script defer src="/js/article.js"></script>
-</head>
-<body>
-<header id="home">
-<nav class="wrap" aria-label="主导航">
-<a class="brand" href="/"><img src="/img/mountain.svg" width="44" height="34" alt="">cclouds</a>
-<a href="/#home">首页</a><a href="/#notes">技术笔记</a><a href="/#about">关于我</a>
-<a class="github" href="https://github.com/cclouds" aria-label="GitHub 个人主页"><svg width="21" height="21" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.39v-1.49c-2.23.48-2.7-1.07-2.7-1.07-.37-.92-.9-1.17-.9-1.17-.72-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.96 0-.87.31-1.59.83-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.22 2.2.82a7.7 7.7 0 0 1 4 0c1.52-1.04 2.19-.82 2.19-.82.44 1.1.16 1.92.08 2.12.52.56.83 1.28.83 2.15 0 3.08-1.88 3.75-3.66 3.95.29.25.54.74.54 1.49v2.32c0 .22.15.47.55.39A8 8 0 0 0 8 0Z"/></svg><span>GitHub ↗</span></a>
-</nav>
-<div class="wrap mast">
-<div class="hello"><a href="/#notes">技术笔记</a> / <time datetime="2017-06-20">2017.06.20</time></div>
-<h1>适配器模式</h1>
-<div class="byline"><a href="/#about">cclouds</a> <a href="/tags/设计模式/">设计模式</a></div>
-</div>
+<script defer src="/js/site.js"></script>
+</head><body id="home">
+<nav class="wrap"><a class="logo" href="/"><img src="/img/neko.svg" width="34" height="34" alt="">cclouds</a>
+<div class="links"><a href="/#home">首页</a><a href="/#works">我的作品</a><a href="/#about">关于我</a></div>
+<button id="search" aria-label="搜索全站"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"></circle><path d="m15 15 6 6"></path></svg><kbd>⌘ K</kbd></button>
+<button id="theme" aria-label="切换深浅色"><svg viewBox="0 0 24 24"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"></path></svg></button></nav>
+
+<header class="wrap mast"><a href="/archives/">← 历史归档</a><h1>适配器模式</h1>
+<div class="byline"><time>2017-06-20</time><a href="/#about">cclouds</a><a href="/tags/设计模式/">设计模式</a></div>
+<p class="age-note">本文写于 2017 年，部分内容可能已过时。请以当前版本的文档为准。</p>
 </header>
-<main class="wrap">
-<article>
-<div class="article-content">
+<main class="wrap"><article><div class="article-content">
 <h2 id="适配器模式"><a href="#适配器模式" class="headerlink" title="适配器模式"></a>适配器模式</h2><p>把一个类的接口变换成客户端所期待的另一种接口，从而使原本因接口不匹配而无法在一起工作的两个类能够在一起工作。</p>
 <h3 id="适配器模式的结构"><a href="#适配器模式的结构" class="headerlink" title="适配器模式的结构"></a>适配器模式的结构</h3><p>适配器模式有<strong>类的适配器模式</strong>和<strong>对象的适配器模式</strong>两种不同的形式。</p>
 <h4 id="类适配器模式"><a href="#类适配器模式" class="headerlink" title="类适配器模式"></a>类适配器模式</h4><p>类的适配器模式把适配的类的API转换成为目标类的API。<img loading="lazy" src="http://or5xsfurn.bkt.clouddn.com/17-6-20/56954379.jpg" alt="文章配图"></p>
@@ -81,14 +60,11 @@
 <p>　　<strong>适配器模式的用意</strong>是要改变源的接口，以便于目标接口相容。<strong>缺省适配的用意稍有不同</strong>，它是为了方便建立一个不平庸的适配器类而提供的一种平庸实现。</p>
 <p>　　在任何时候，如果不准备实现一个接口的所有方法时，就可以使用“缺省适配模式”制造一个抽象类，给出所有方法的平庸的具体实现。这样，从这个抽象类再继承下去的子类就不必实现所有的方法了。</p>
 </div>
-<div class="actions">
-<button id="share">复制文章链接</button>
-<button id="comments">加载评论</button>
-</div>
+<div class="actions"><button id="share">复制链接</button><button id="comments">加载评论</button></div>
 <div id="disqus_thread"></div>
-<div class="related"><a href="/#notes">← 技术笔记</a><a href="/2017/08/21/Java集合大纲/">Java集合大纲</a><a href="/2017/06/07/原型模式/">原型模式</a></div>
-</article>
-</main>
-<footer class="wrap">© cclouds <a href="/archives/">归档</a><a href="/tags/">标签</a><a href="/atom.xml">RSS</a><a href="#home">回到顶部 ↑</a></footer>
-</body>
-</html>
+<div class="related"><a href="/2017/08/21/Java集合大纲/">← Java集合大纲</a><a href="/2017/06/07/原型模式/">原型模式 →</a></div>
+</article></main><script defer src="/js/article.js"></script>
+
+<footer class="wrap"><span>© cclouds</span><a id="notes" href="/archives/">历史归档</a><a href="/atom.xml">RSS</a></footer>
+<dialog id="finder" aria-label="搜索全站"><div><input type="search" placeholder="搜索作品、笔记和正文" aria-label="关键词" autofocus><button aria-label="关闭搜索">关闭</button></div><div id="results" aria-live="polite"></div></dialog>
+</body></html>

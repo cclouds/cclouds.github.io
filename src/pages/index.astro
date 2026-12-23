@@ -1,0 +1,17 @@
+---
+import archives from '../archives.json'
+import Layout from '../Layout.astro'
+import {works} from '../data'
+---
+<Layout title="个人主页">
+<header class="sky"><div class="wrap">
+<div class="greet">你好，我是</div><h1>cclouds<span>.</span></h1>
+<div class="buttons"><a class="primary" href="#works">我的作品 ↓</a></div>
+</div></header>
+<main class="wrap">
+<section id="works"><h2 id="works-title">我的作品</h2>
+<div class="cards">{works.map(w=><a href={w.path}>
+<div class={'shot '+w.slug}><img src={w.image} alt={w.caption}/></div>
+<h3>{w.name}<span>↗</span></h3><p>{w.intro}</p></a>)}</div></section>
+<Fragment set:html={archives.find(p=>p.path==="/about/")!.html}/>
+</main></Layout>

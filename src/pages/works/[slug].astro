@@ -1,0 +1,15 @@
+---
+import Layout from '../../Layout.astro'
+import {works} from '../../data'
+export function getStaticPaths(){
+ return works.map((work,i)=>({params:{slug:work.slug},props:{work,next:works[(i+1)%works.length]}}))
+}
+const {work,next}=Astro.props
+---
+<Layout title={work.name} description={work.intro}><main class="wrap detail">
+<a href="/#works">← 我的作品</a> · {work.platform}
+<h1>{work.name}</h1><p>{work.intro}</p>
+<figure><a href={work.image}><img src={work.image} alt={work.caption}/></a><figcaption>{work.caption} · 点击查看原图</figcaption></figure>
+{work.features.map(([name,body])=><div><h2>{name}</h2><p>{body}</p></div>)}
+<a href={next.path}>{next.name} →</a>
+</main></Layout>

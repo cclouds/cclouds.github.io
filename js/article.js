@@ -49,8 +49,15 @@ function enableCopy(button, getText) {
   };
 }
 enableCopy(document.querySelector('#share'), () => location.href);
+for (const block of content.querySelectorAll(':scope > pre > code')) {
+  const figure = document.createElement('figure');
+  figure.className = 'highlight';
+  const pre = block.parentElement;
+  pre.replaceWith(figure);
+  figure.append(pre);
+}
 for (const figure of content.querySelectorAll('figure.highlight')) {
-  const code = figure.querySelector('.code pre');
+  const code = figure.querySelector('.code pre, :scope > pre');
   if (!code) continue;
   const bar = document.createElement('div');
   bar.className = 'codebar';

@@ -1,0 +1,28 @@
+---
+import Layout from '../Layout.astro'
+import {posts,notes} from '../data'
+import archives from '../archives.json'
+export function getStaticPaths(){
+ return [...posts,...archives].map(item=>({params:{route:item.path.slice(1,-1)},props:{item}}))
+}
+const {item}=Astro.props
+const index=notes.findIndex(p=>p.path===item.path)
+---
+{ 'date' in item ?
+<Layout title={item.title} article description={item.title+' · '+item.topic}>
+<header class="wrap mast"><a href="/archives/">← 历史归档</a><h1>{item.title}</h1>
+<div class="byline"><time>{item.date}</time><a href="/#about">cclouds</a>{item.tags.map(t=><a href={archives.some(a=>a.path==="/tags/"+t+"/")?"/tags/"+t+"/":"/tags/"}>{t}</a>)}</div>
+{item.date.slice(0,4) <= '2019' && <p class="age-note">本文写于 {item.date.slice(0,4)} 年，部分内容可能已过时。请以当前版本的文档为准。</p>}
+</header>
+<main class="wrap"><article><div class="article-content" set:html={item.html}></div>
+<div class="actions"><button id="share">复制链接</button><button id="comments">加载评论</button></div>
+<div id="disqus_thread"></div>
+<div class="related">{index>0 && <a href={notes[index-1].path}>← {notes[index-1].title}</a>}{index>=0 && notes[index+1] && <a href={notes[index+1].path}>{notes[index+1].title} →</a>}</div>
+</article></main><script is:inline defer src="/js/article.js"></script>
+</Layout> :
+<Layout title={item.title}><main class="wrap archive">
+{item.path==='/archives/' ? <section><h2>历史归档</h2>
+<div class="topics"><a href="/tags/">按标签浏览</a>{archives.filter(a=>/^\/archives\/\d{4}\/$/.test(a.path)).reverse().map(a=><a href={a.path}>{a.path.slice(10,14)}</a>)}</div>
+<div class="topics" id="filters">{['全部',...new Set(notes.map(p=>p.topic))].map(t=><button>{t}</button>)}</div>
+<div id="posts">{notes.map(p=><a href={p.path} data-topic={p.topic}><time>{p.date}</time><strong>{p.title}</strong><small>{p.topic}</small></a>)}</div></section> : <Fragment set:html={item.html}/>}
+</main></Layout>}

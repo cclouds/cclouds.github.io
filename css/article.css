@@ -62,3 +62,13 @@ dialog::backdrop {background:#142a30df}
   .article-content :is(h1,h2) {font-size:23px}
   .related {flex-direction:column}
 }
+.mast{padding:36px 0;border-bottom:1px solid var(--line)}
+.mast h1{max-width:100%}
+.mast>a,.article-content a,.related a,.related a:hover,aside a[aria-current]{color:var(--blue)}
+.article-content,.article-content :is(h1,h2,h3,h4,h5,h6){color:var(--ink)}
+aside a{color:var(--muted)}
+blockquote,:not(pre)>code,.actions button{background:var(--soft)}
+figure,pre{background:#111e35}
+.codebar{background:#213250}
+.byline a + a {color:var(--blue)}
+.age-note{margin:20px 0 0;padding:12px 16px;border-left:3px solid var(--blue);background:var(--soft);color:var(--muted);font-size:14px;border-radius:0 8px 8px 0}

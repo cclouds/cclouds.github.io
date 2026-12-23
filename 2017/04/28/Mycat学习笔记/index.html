@@ -1,57 +1,27 @@
-<!doctype html>
-<html lang="zh-CN">
-<head>
-<meta charset="utf-8">
-<title>Mycat学习笔记 | cclouds</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="author" content="cclouds">
-<meta name="description" content="MyCat原理Mycat实际上只是一个数据库的中间件，他并不存储任何数据。所以当有一天我们不用Mycat了只需要把mysql中的数据归集以后就能正常使用。 Mycat的作用是统一出口，查询缓存，查询优化。   ###MyCat特点 1.支持 SQL 92标准 支持Mysql集群，可以作为Proxy使用 支持JDBC连接ORACLE、DB2、SQL Server，将其模拟为MySQL Server使">
-<meta name="keywords" content="MyCat">
-<meta property="og:type" content="article">
-<meta property="og:title" content="Mycat学习笔记">
-<meta property="og:url" content="https://cclouds.github.io/2017/04/28/Mycat学习笔记/index.html">
-<meta property="og:site_name" content="cclouds">
-<meta property="og:description" content="MyCat原理Mycat实际上只是一个数据库的中间件，他并不存储任何数据。所以当有一天我们不用Mycat了只需要把mysql中的数据归集以后就能正常使用。 Mycat的作用是统一出口，查询缓存，查询优化。   ###MyCat特点 1.支持 SQL 92标准 支持Mysql集群，可以作为Proxy使用 支持JDBC连接ORACLE、DB2、SQL Server，将其模拟为MySQL Server使">
-<meta property="og:locale" content="zh-CN">
-<meta property="og:image" content="http://or5xsfurn.bkt.clouddn.com/18-1-26/82885902.jpg">
-<meta property="og:image" content="http://or5xsfurn.bkt.clouddn.com/18-1-26/67129935.jpg">
-<meta property="og:image" content="http://or5xsfurn.bkt.clouddn.com/18-1-26/84466538.jpg">
-<meta property="og:image" content="http://i1.piimg.com/567571/d7dbf6d5975da0a8.png">
-<meta property="og:image" content="http://i4.buimg.com/567571/ac077a4b23ae7f28.png">
-<meta property="og:image" content="http://i1.piimg.com/567571/403afe5e7d85b227.png">
-<meta property="og:image" content="http://i2.muimg.com/567571/98b95cc9ccb690f9.png">
-<meta property="og:image" content="http://i2.muimg.com/567571/ba72aed1b8a24048.png">
-<meta property="og:image" content="http://i2.muimg.com/567571/09df7a50f09ff344.png">
-<meta property="og:image" content="http://i2.muimg.com/567571/ad72de509f176563.png">
-<meta property="og:image" content="http://i1.piimg.com/567571/fd9b22c3659e260a.png">
-<meta property="og:image" content="http://i1.piimg.com/567571/e823c6e82469b8b8.png">
-<meta property="og:updated_time" content="2018-01-26T03:23:21.615Z">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Mycat学习笔记">
-<meta name="twitter:description" content="MyCat原理Mycat实际上只是一个数据库的中间件，他并不存储任何数据。所以当有一天我们不用Mycat了只需要把mysql中的数据归集以后就能正常使用。 Mycat的作用是统一出口，查询缓存，查询优化。   ###MyCat特点 1.支持 SQL 92标准 支持Mysql集群，可以作为Proxy使用 支持JDBC连接ORACLE、DB2、SQL Server，将其模拟为MySQL Server使">
-<meta name="twitter:image" content="http://or5xsfurn.bkt.clouddn.com/18-1-26/82885902.jpg">
-<link rel="icon" href="/img/mountain.svg">
-<link rel="alternate" type="application/atom+xml" href="/atom.xml">
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mycat学习笔记 · cclouds</title><meta name="description" content="Mycat学习笔记 · 数据库">
+<link rel="canonical" href="https://cclouds.github.io/2017/04/28/Mycat%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/">
+<link rel="icon" href="/img/neko.svg"><link rel="alternate" type="application/atom+xml" href="/atom.xml">
+<script>
+try { document.documentElement.dataset.theme=localStorage.theme||'' } catch {}
+if (!document.documentElement.dataset.theme) document.documentElement.dataset.theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'
+</script>
 <link rel="stylesheet" href="/css/home.css">
 <link rel="stylesheet" href="/css/article.css">
-<script defer src="/js/article.js"></script>
-</head>
-<body>
-<header id="home">
-<nav class="wrap" aria-label="主导航">
-<a class="brand" href="/"><img src="/img/mountain.svg" width="44" height="34" alt="">cclouds</a>
-<a href="/#home">首页</a><a href="/#notes">技术笔记</a><a href="/#about">关于我</a>
-<a class="github" href="https://github.com/cclouds" aria-label="GitHub 个人主页"><svg width="21" height="21" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.39v-1.49c-2.23.48-2.7-1.07-2.7-1.07-.37-.92-.9-1.17-.9-1.17-.72-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.96 0-.87.31-1.59.83-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.22 2.2.82a7.7 7.7 0 0 1 4 0c1.52-1.04 2.19-.82 2.19-.82.44 1.1.16 1.92.08 2.12.52.56.83 1.28.83 2.15 0 3.08-1.88 3.75-3.66 3.95.29.25.54.74.54 1.49v2.32c0 .22.15.47.55.39A8 8 0 0 0 8 0Z"/></svg><span>GitHub ↗</span></a>
-</nav>
-<div class="wrap mast">
-<div class="hello"><a href="/#notes">技术笔记</a> / <time datetime="2017-04-28">2017.04.28</time></div>
-<h1>Mycat学习笔记</h1>
-<div class="byline"><a href="/#about">cclouds</a> <a href="/tags/MyCat/">MyCat</a></div>
-</div>
+<script defer src="/js/site.js"></script>
+</head><body id="home">
+<nav class="wrap"><a class="logo" href="/"><img src="/img/neko.svg" width="34" height="34" alt="">cclouds</a>
+<div class="links"><a href="/#home">首页</a><a href="/#works">我的作品</a><a href="/#about">关于我</a></div>
+<button id="search" aria-label="搜索全站"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"></circle><path d="m15 15 6 6"></path></svg><kbd>⌘ K</kbd></button>
+<button id="theme" aria-label="切换深浅色"><svg viewBox="0 0 24 24"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"></path></svg></button></nav>
+
+<header class="wrap mast"><a href="/archives/">← 历史归档</a><h1>Mycat学习笔记</h1>
+<div class="byline"><time>2017-04-28</time><a href="/#about">cclouds</a><a href="/tags/MyCat/">MyCat</a></div>
+<p class="age-note">本文写于 2017 年，部分内容可能已过时。请以当前版本的文档为准。</p>
 </header>
-<main class="wrap">
-<article>
-<div class="article-content">
+<main class="wrap"><article><div class="article-content">
 <h3 id="MyCat原理"><a href="#MyCat原理" class="headerlink" title="MyCat原理"></a>MyCat原理</h3><p>Mycat实际上只是一个数据库的中间件，他并不存储任何数据。所以当有一天我们不用Mycat了只需要把mysql中的数据归集以后就能正常使用。</p>
 <p>Mycat的作用是统一出口，查询缓存，查询优化。</p>
 <p> <img loading="lazy" src="http://or5xsfurn.bkt.clouddn.com/18-1-26/82885902.jpg" alt="文章配图"></p>
@@ -94,14 +64,11 @@
 <p>在mycat的TESTDB下面的的表wallet_profit插入以下数据，数据将按照月份分配到12个数据库中。</p>
  <figure class="highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">INSERT</span> <span class="keyword">INTO</span> wallet_profit (<span class="keyword">id</span>, member_id, profit_date, prod_id, wallet_amount, day_wallet_profit, base_profit, coupon_profit, annual_rate, coupon_rate, gmt_create, gmt_modify) <span class="keyword">VALUES</span> (<span class="string">'100000000000287210'</span>, <span class="string">'600000000000015303'</span>, <span class="string">'2016-01-01'</span>, <span class="string">'100000000000000001'</span>, <span class="string">'4000300'</span>, <span class="string">'1100'</span>, <span class="string">'876'</span>, <span class="string">'219'</span>, <span class="string">'80000'</span>, <span class="string">'20000'</span>, <span class="string">'2016-01-02 00:40:00'</span>, <span class="string">'2016-01-02 00:40:00'</span>);</span><br><span class="line"></span><br><span class="line"><span class="keyword">INSERT</span> <span class="keyword">INTO</span> wallet_profit (<span class="keyword">id</span>, member_id, profit_date, prod_id, wallet_amount, day_wallet_profit, base_profit, coupon_profit, annual_rate, coupon_rate, gmt_create, gmt_modify) <span class="keyword">VALUES</span> (<span class="string">'100000000001100149'</span>, <span class="string">'600000000000059488'</span>, <span class="string">'2016-02-01'</span>, <span class="string">'100000000000000001'</span>, <span class="string">'2000248200'</span>, <span class="string">'548000'</span>, <span class="string">'438410'</span>, <span class="string">'109602'</span>, <span class="string">'80000'</span>, <span class="string">'20000'</span>, <span class="string">'2016-02-02 00:40:01'</span>, <span class="string">'2016-02-02 00:40:01'</span>);</span><br><span class="line"></span><br><span class="line"><span class="keyword">INSERT</span> <span class="keyword">INTO</span> wallet_profit (<span class="keyword">id</span>, member_id, profit_date, prod_id, wallet_amount, day_wallet_profit, base_profit, coupon_profit, annual_rate, coupon_rate, gmt_create, gmt_modify) <span class="keyword">VALUES</span> (<span class="string">'100000000002350084'</span>, <span class="string">'600000000000328547'</span>, <span class="string">'2016-03-01'</span>, <span class="string">'100000000000000001'</span>, <span class="string">'300'</span>, <span class="string">'0'</span>, <span class="string">'0'</span>, <span class="string">'0'</span>, <span class="string">'80000'</span>, <span class="string">'20000'</span>, <span class="string">'2016-03-02 00:40:00'</span>, <span class="string">'2016-03-02 00:40:00'</span>);</span><br><span class="line"></span><br><span class="line"><span class="keyword">INSERT</span> <span class="keyword">INTO</span> wallet_profit (<span class="keyword">id</span>, member_id, profit_date, prod_id, wallet_amount, day_wallet_profit, base_profit, coupon_profit, annual_rate, coupon_rate, gmt_create, gmt_modify) <span class="keyword">VALUES</span> (<span class="string">'100000000003981684'</span>, <span class="string">'600000000000005348'</span>, <span class="string">'2016-04-01'</span>, <span class="string">'100000000000000001'</span>, <span class="string">'20000000'</span>, <span class="string">'6000'</span>, <span class="string">'4383'</span>, <span class="string">'1643'</span>, <span class="string">'80000'</span>, <span class="string">'30000'</span>, <span class="string">'2016-04-02 00:10:00'</span>, <span class="string">'2016-04-02 00:10:00'</span>);</span><br><span class="line"></span><br><span class="line"><span class="keyword">INSERT</span> <span class="keyword">INTO</span> wallet_profit (<span class="keyword">id</span>, member_id, profit_date, prod_id, wallet_amount, day_wallet_profit, base_profit, coupon_profit, annual_rate, coupon_rate, gmt_create, gmt_modify) <span class="keyword">VALUES</span> (<span class="string">'100000000005839454'</span>, <span class="string">'600000000000036991'</span>, <span class="string">'2016-05-01'</span>, <span class="string">'100000000000000001'</span>, <span class="string">'75783900'</span>, <span class="string">'20800'</span>, <span class="string">'16610'</span>, <span class="string">'4152'</span>, <span class="string">'80000'</span>, <span class="string">'20000'</span>, <span class="string">'2016-05-02 00:10:00'</span>, <span class="string">'2016-05-02 00:10:00'</span>);</span><br><span class="line"></span><br><span class="line"><span class="keyword">INSERT</span> <span class="keyword">INTO</span> wallet_profit (<span class="keyword">id</span>, member_id, profit_date, prod_id, wallet_amount, day_wallet_profit, base_profit, coupon_profit, annual_rate, coupon_rate, gmt_create, gmt_modify) <span class="keyword">VALUES</span> (<span class="string">'100000000007989136'</span>, <span class="string">'600000000000009157'</span>, <span class="string">'2016-06-01'</span>, <span class="string">'100000000000000001'</span>, <span class="string">'941194900'</span>, <span class="string">'283600'</span>, <span class="string">'206289'</span>, <span class="string">'77358'</span>, <span class="string">'80000'</span>, <span class="string">'30000'</span>, <span class="string">'2016-06-02 00:10:00'</span>, <span class="string">'2016-06-02 00:10:00'</span>);</span><br><span class="line"></span><br><span class="line"><span class="keyword">INSERT</span> <span class="keyword">INTO</span> wallet_profit (<span class="keyword">id</span>, member_id, profit_date, prod_id, wallet_amount, day_wallet_profit, base_profit, coupon_profit, annual_rate, coupon_rate, gmt_create, gmt_modify) <span class="keyword">VALUES</span> (<span class="string">'100000000010286130'</span>, <span class="string">'600000000000362561'</span>, <span class="string">'2016-07-01'</span>, <span class="string">'100000000000000001'</span>, <span class="string">'1949012700'</span>, <span class="string">'587400'</span>, <span class="string">'427180'</span>, <span class="string">'160192'</span>, <span class="string">'80000'</span>, <span class="string">'30000'</span>, <span class="string">'2016-07-02 00:10:00'</span>, <span class="string">'2016-07-02 00:10:00'</span>);</span><br><span class="line"></span><br><span class="line"><span class="keyword">INSERT</span> <span class="keyword">INTO</span> wallet_profit (<span class="keyword">id</span>, member_id, profit_date, prod_id, wallet_amount, day_wallet_profit, base_profit, coupon_profit, annual_rate, coupon_rate, gmt_create, gmt_modify) <span class="keyword">VALUES</span> (<span class="string">'100000000012917800'</span>, <span class="string">'600000000000543800'</span>, <span class="string">'2016-08-01'</span>, <span class="string">'100000000000000656'</span>, <span class="string">'4930000'</span>, <span class="string">'1200'</span>, <span class="string">'1080'</span>, <span class="string">'135'</span>, <span class="string">'80000'</span>, <span class="string">'10000'</span>, <span class="string">'2016-08-02 00:10:00'</span>, <span class="string">'2016-08-02 00:10:00'</span>);</span><br><span class="line"></span><br><span class="line"><span class="keyword">INSERT</span> <span class="keyword">INTO</span> wallet_profit (<span class="keyword">id</span>, member_id, profit_date, prod_id, wallet_amount, day_wallet_profit, base_profit, coupon_profit, annual_rate, coupon_rate, gmt_create, gmt_modify) <span class="keyword">VALUES</span> (<span class="string">'100000000016961611'</span>, <span class="string">'600000000000614085'</span>, <span class="string">'2016-09-01'</span>, <span class="string">'100000000000000656'</span>, <span class="string">'250068500'</span>, <span class="string">'68500'</span>, <span class="string">'54809'</span>, <span class="string">'13702'</span>, <span class="string">'80000'</span>, <span class="string">'20000'</span>, <span class="string">'2016-09-02 00:10:00'</span>, <span class="string">'2016-09-02 00:10:00'</span>);</span><br><span class="line"></span><br><span class="line"><span class="keyword">INSERT</span> <span class="keyword">INTO</span> wallet_profit (<span class="keyword">id</span>, member_id, profit_date, prod_id, wallet_amount, day_wallet_profit, base_profit, coupon_profit, annual_rate, coupon_rate, gmt_create, gmt_modify) <span class="keyword">VALUES</span> (<span class="string">'100000000023765373'</span>, <span class="string">'600000000000006820'</span>, <span class="string">'2016-10-01'</span>, <span class="string">'100000000000000656'</span>, <span class="string">'434073900'</span>, <span class="string">'130800'</span>, <span class="string">'95139'</span>, <span class="string">'35677'</span>, <span class="string">'80000'</span>, <span class="string">'30000'</span>, <span class="string">'2016-10-02 00:10:00'</span>, <span class="string">'2016-10-02 00:10:00'</span>);</span><br><span class="line"></span><br><span class="line"><span class="keyword">INSERT</span> <span class="keyword">INTO</span> wallet_profit (<span class="keyword">id</span>, member_id, profit_date, prod_id, wallet_amount, day_wallet_profit, base_profit, coupon_profit, annual_rate, coupon_rate, gmt_create, gmt_modify) <span class="keyword">VALUES</span> (<span class="string">'100000000031369981'</span>, <span class="string">'600000000000684383'</span>, <span class="string">'2016-11-01'</span>, <span class="string">'100000000000000656'</span>, <span class="string">'630350900'</span>, <span class="string">'172700'</span>, <span class="string">'138159'</span>, <span class="string">'34539'</span>, <span class="string">'80000'</span>, <span class="string">'20000'</span>, <span class="string">'2016-11-02 00:10:00'</span>, <span class="string">'2016-11-02 00:10:00'</span>);</span><br><span class="line"></span><br><span class="line"><span class="keyword">INSERT</span> <span class="keyword">INTO</span> wallet_profit (<span class="keyword">id</span>, member_id, profit_date, prod_id, wallet_amount, day_wallet_profit, base_profit, coupon_profit, annual_rate, coupon_rate, gmt_create, gmt_modify) <span class="keyword">VALUES</span> (<span class="string">'100000000039289911'</span>, <span class="string">'600000000000732505'</span>, <span class="string">'2016-12-01'</span>, <span class="string">'100000000000000656'</span>, <span class="string">'35000000'</span>, <span class="string">'11500'</span>, <span class="string">'7671'</span>, <span class="string">'3835'</span>, <span class="string">'80000'</span>, <span class="string">'40000'</span>, <span class="string">'2016-12-02 00:10:00'</span>, <span class="string">'2016-12-02 00:10:00'</span>);</span><br></pre></td></tr></table></figure>
 </div>
-<div class="actions">
-<button id="share">复制文章链接</button>
-<button id="comments">加载评论</button>
-</div>
+<div class="actions"><button id="share">复制链接</button><button id="comments">加载评论</button></div>
 <div id="disqus_thread"></div>
-<div class="related"><a href="/#notes">← 技术笔记</a><a href="/2017/04/28/hexo-github个人博客搭建/">hexo+github个人博客搭建</a></div>
-</article>
-</main>
-<footer class="wrap">© cclouds <a href="/archives/">归档</a><a href="/tags/">标签</a><a href="/atom.xml">RSS</a><a href="#home">回到顶部 ↑</a></footer>
-</body>
-</html>
+<div class="related"><a href="/2017/05/02/简单工厂模式/">← 简单工厂模式</a><a href="/2017/04/28/hexo-github个人博客搭建/">hexo+github个人博客搭建 →</a></div>
+</article></main><script defer src="/js/article.js"></script>
+
+<footer class="wrap"><span>© cclouds</span><a id="notes" href="/archives/">历史归档</a><a href="/atom.xml">RSS</a></footer>
+<dialog id="finder" aria-label="搜索全站"><div><input type="search" placeholder="搜索作品、笔记和正文" aria-label="关键词" autofocus><button aria-label="关闭搜索">关闭</button></div><div id="results" aria-live="polite"></div></dialog>
+</body></html>

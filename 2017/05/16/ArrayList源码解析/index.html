@@ -1,48 +1,27 @@
-<!doctype html>
-<html lang="zh-CN">
-<head>
-<meta charset="utf-8">
-<title>ArrayList源码解析 | cclouds</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="author" content="cclouds">
-<meta name="description" content="ArrayList源码解析ArrayList继承了AbstractList，实现了List。 构造图如下:蓝色线条：继承绿色线条：接口实现   ArrayList简介ArrayList定义1public class ArrayList&amp;lt;E&amp;gt; extends AbstractList&amp;lt;E&amp;gt; implements List&amp;lt;E&amp;gt;, RandomAccess, Clo">
-<meta name="keywords" content="Java集合">
-<meta property="og:type" content="article">
-<meta property="og:title" content="ArrayList源码解析">
-<meta property="og:url" content="https://cclouds.github.io/2017/05/16/ArrayList源码解析/index.html">
-<meta property="og:site_name" content="cclouds">
-<meta property="og:description" content="ArrayList源码解析ArrayList继承了AbstractList，实现了List。 构造图如下:蓝色线条：继承绿色线条：接口实现   ArrayList简介ArrayList定义1public class ArrayList&amp;lt;E&amp;gt; extends AbstractList&amp;lt;E&amp;gt; implements List&amp;lt;E&amp;gt;, RandomAccess, Clo">
-<meta property="og:locale" content="zh-CN">
-<meta property="og:image" content="http://i4.buimg.com/588926/0036fefaf66e0b6b.png">
-<meta property="og:image" content="http://i1.piimg.com/588926/4234892b0b921541.jpg">
-<meta property="og:image" content="http://i1.piimg.com/588926/5d54ecaf05a261c8.jpg">
-<meta property="og:updated_time" content="2017-05-23T07:41:04.115Z">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="ArrayList源码解析">
-<meta name="twitter:description" content="ArrayList源码解析ArrayList继承了AbstractList，实现了List。 构造图如下:蓝色线条：继承绿色线条：接口实现   ArrayList简介ArrayList定义1public class ArrayList&amp;lt;E&amp;gt; extends AbstractList&amp;lt;E&amp;gt; implements List&amp;lt;E&amp;gt;, RandomAccess, Clo">
-<meta name="twitter:image" content="http://i4.buimg.com/588926/0036fefaf66e0b6b.png">
-<link rel="icon" href="/img/mountain.svg">
-<link rel="alternate" type="application/atom+xml" href="/atom.xml">
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ArrayList源码解析 · cclouds</title><meta name="description" content="ArrayList源码解析 · Java">
+<link rel="canonical" href="https://cclouds.github.io/2017/05/16/ArrayList%E6%BA%90%E7%A0%81%E8%A7%A3%E6%9E%90/">
+<link rel="icon" href="/img/neko.svg"><link rel="alternate" type="application/atom+xml" href="/atom.xml">
+<script>
+try { document.documentElement.dataset.theme=localStorage.theme||'' } catch {}
+if (!document.documentElement.dataset.theme) document.documentElement.dataset.theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'
+</script>
 <link rel="stylesheet" href="/css/home.css">
 <link rel="stylesheet" href="/css/article.css">
-<script defer src="/js/article.js"></script>
-</head>
-<body>
-<header id="home">
-<nav class="wrap" aria-label="主导航">
-<a class="brand" href="/"><img src="/img/mountain.svg" width="44" height="34" alt="">cclouds</a>
-<a href="/#home">首页</a><a href="/#notes">技术笔记</a><a href="/#about">关于我</a>
-<a class="github" href="https://github.com/cclouds" aria-label="GitHub 个人主页"><svg width="21" height="21" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.39v-1.49c-2.23.48-2.7-1.07-2.7-1.07-.37-.92-.9-1.17-.9-1.17-.72-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.96 0-.87.31-1.59.83-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.22 2.2.82a7.7 7.7 0 0 1 4 0c1.52-1.04 2.19-.82 2.19-.82.44 1.1.16 1.92.08 2.12.52.56.83 1.28.83 2.15 0 3.08-1.88 3.75-3.66 3.95.29.25.54.74.54 1.49v2.32c0 .22.15.47.55.39A8 8 0 0 0 8 0Z"/></svg><span>GitHub ↗</span></a>
-</nav>
-<div class="wrap mast">
-<div class="hello"><a href="/#notes">技术笔记</a> / <time datetime="2017-05-16">2017.05.16</time></div>
-<h1>ArrayList源码解析</h1>
-<div class="byline"><a href="/#about">cclouds</a> <a href="/tags/Java集合/">Java集合</a></div>
-</div>
+<script defer src="/js/site.js"></script>
+</head><body id="home">
+<nav class="wrap"><a class="logo" href="/"><img src="/img/neko.svg" width="34" height="34" alt="">cclouds</a>
+<div class="links"><a href="/#home">首页</a><a href="/#works">我的作品</a><a href="/#about">关于我</a></div>
+<button id="search" aria-label="搜索全站"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"></circle><path d="m15 15 6 6"></path></svg><kbd>⌘ K</kbd></button>
+<button id="theme" aria-label="切换深浅色"><svg viewBox="0 0 24 24"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"></path></svg></button></nav>
+
+<header class="wrap mast"><a href="/archives/">← 历史归档</a><h1>ArrayList源码解析</h1>
+<div class="byline"><time>2017-05-16</time><a href="/#about">cclouds</a><a href="/tags/Java集合/">Java集合</a></div>
+<p class="age-note">本文写于 2017 年，部分内容可能已过时。请以当前版本的文档为准。</p>
 </header>
-<main class="wrap">
-<article>
-<div class="article-content">
+<main class="wrap"><article><div class="article-content">
 <h2 id="ArrayList源码解析"><a href="#ArrayList源码解析" class="headerlink" title="ArrayList源码解析"></a>ArrayList源码解析</h2><p>ArrayList继承了AbstractList，实现了List。</p>
 <p>构造图如下:<br>蓝色线条：继承<br>绿色线条：接口实现</p>
 <p> <img loading="lazy" src="http://i4.buimg.com/588926/0036fefaf66e0b6b.png" alt="文章配图"></p>
@@ -88,14 +67,11 @@
 <p>对于新增和删除操作add和remove，LinkedList比较占优势，因为ArrayList要移动数据。</p>
 <h4 id="ArrayList和Vector的区别"><a href="#ArrayList和Vector的区别" class="headerlink" title="ArrayList和Vector的区别"></a>ArrayList和Vector的区别</h4><p>Vector和ArrayList几乎是完全相同的,唯一的区别在于Vector是同步类(synchronized)，属于强同步类。因此开销就比ArrayList要大，访问要慢。正常情况下,大多数的Java程序员使用ArrayList而不是Vector,因为同步完全可以由程序员自己来控制。<br>Vector每次扩容请求其大小的2倍空间，而ArrayList是1.5倍。<br>Vector还有一个子类Stack.</p>
 </div>
-<div class="actions">
-<button id="share">复制文章链接</button>
-<button id="comments">加载评论</button>
-</div>
+<div class="actions"><button id="share">复制链接</button><button id="comments">加载评论</button></div>
 <div id="disqus_thread"></div>
-<div class="related"><a href="/#notes">← 技术笔记</a><a href="/2017/05/17/Linux基本命令/">Linux基本命令</a><a href="/2017/05/04/建造者模式/">建造者模式</a></div>
-</article>
-</main>
-<footer class="wrap">© cclouds <a href="/archives/">归档</a><a href="/tags/">标签</a><a href="/atom.xml">RSS</a><a href="#home">回到顶部 ↑</a></footer>
-</body>
-</html>
+<div class="related"><a href="/2017/05/17/Linux基本命令/">← Linux基本命令</a><a href="/2017/05/04/建造者模式/">建造者模式 →</a></div>
+</article></main><script defer src="/js/article.js"></script>
+
+<footer class="wrap"><span>© cclouds</span><a id="notes" href="/archives/">历史归档</a><a href="/atom.xml">RSS</a></footer>
+<dialog id="finder" aria-label="搜索全站"><div><input type="search" placeholder="搜索作品、笔记和正文" aria-label="关键词" autofocus><button aria-label="关闭搜索">关闭</button></div><div id="results" aria-live="polite"></div></dialog>
+</body></html>
